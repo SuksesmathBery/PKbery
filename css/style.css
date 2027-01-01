@@ -178,7 +178,13 @@ body.tour-active #menu-toggle{position:relative;z-index:32;background:#fff;box-s
   letter-spacing:1px;
 }
 .tour-overlay{
-  background:rgba(7,20,38,.78);
+  background:radial-gradient(
+    circle 112px at var(--spot-x, 48px) var(--spot-y, 48px),
+    transparent 0,
+    transparent 58px,
+    rgba(7,20,38,.18) 76px,
+    rgba(7,20,38,.78) 112px
+  );
 }
 body.tour-active #menu-toggle{
   z-index:32;
