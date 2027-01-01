@@ -305,6 +305,7 @@ if (
 function setUser(user) {
   $("#user-label").textContent = user?.email || "Belum masuk";
   $("#auth-btn").textContent = user ? "Keluar" : "Masuk";
+  loadSimulationHistory();
 }
 
 $("#sign-in").onclick = async e => {
