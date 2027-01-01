@@ -194,6 +194,86 @@ async function finishExam(auto) {
 }
 
 
+async function loadSimulationHistory() {
+  const list = $("#history-list");
+
+  if (!list) return;
+
+  if (!supabaseClient) {
+    list.textContent = "Supabase belum terhubung.";
+    return;
+  }
+
+  list.textContent = "Memuat riwayat...";
+
+  try {
+    const {
+      data: { user },
+      error: authError
+    } = await supabaseClient.auth.getUser();
+
+    if (authError) throw authError;
+
+    if (!user) {
+      $("#history-total").textContent = "0";
+      $("#history-average").textContent = "0";
+      $("#history-best").textContent = "0";
+      list.textContent = "Login untuk melihat riwayat simulasi.";
+      return;
+    }
+
+    const { data, error } = await supabaseClient
+      .from("simulation_results")
+      .select("*")
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    const results = data || [];
+
+    $("#history-total").textContent = results.length;
+
+    $("#history-average").textContent = results.length
+      ? Math.round(
+          results.reduce((sum, item) => sum + Number(item.score || 0), 0)
+          / results.length
+        )
+      : "0";
+
+    $("#history-best").textContent = results.length
+      ? Math.max(...results.map(item => Number(item.score || 0)))
+      : "0";
+
+    if (!results.length) {
+      list.textContent = "Belum ada riwayat simulasi.";
+      return;
+    }
+
+    list.innerHTML = results.map((item, index) => `
+      <div class="history-item">
+        <div>
+          <strong>Simulasi ${results.length - index}</strong>
+          <small>
+            ${new Date(item.created_at).toLocaleString("id-ID")}
+          </small>
+          <small>
+            ${item.correct_answers}/${item.total_questions} benar
+          </small>
+        </div>
+        <div class="history-score">
+          ${Number(item.score) || 0}/100
+        </div>
+      </div>
+    `).join("");
+
+  } catch (error) {
+    console.error("Gagal memuat riwayat:", error);
+    list.textContent = "Gagal memuat riwayat: " + error.message;
+  }
+}
+
+
 async function loadDashboard() {
   const chart = $("#dashboard-chart");
   const topicsBox = $("#dashboard-topics");
