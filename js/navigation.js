@@ -3,6 +3,8 @@
   const close = document.getElementById("menu-close");
   const overlay = document.getElementById("menu-overlay");
   const menu = document.getElementById("side-menu");
+  const tour = document.getElementById("tour-overlay");
+  const explore = document.getElementById("explore-trigger");
 
   if (!toggle || !close || !overlay || !menu) return;
 
@@ -13,18 +15,32 @@
     menu.setAttribute("aria-hidden", String(!open));
   }
 
+  function endTour() {
+    document.body.classList.remove("tour-active");
+    if (tour) tour.setAttribute("aria-hidden", "true");
+  }
+
+  if (explore) {
+    explore.addEventListener("click", () => {
+      document.body.classList.add("tour-active");
+      if (tour) tour.setAttribute("aria-hidden", "false");
+    });
+  }
+
   toggle.addEventListener("click", () => {
+    endTour();
     setMenu(!document.body.classList.contains("menu-open"));
   });
 
   close.addEventListener("click", () => setMenu(false));
   overlay.addEventListener("click", () => setMenu(false));
-
   menu.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => setMenu(false));
   });
-
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") setMenu(false);
+    if (event.key === "Escape") {
+      endTour();
+      setMenu(false);
+    }
   });
 })();
