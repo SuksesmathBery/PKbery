@@ -96,6 +96,51 @@ async function savePracticeProgress() {
   return "Progres latihan berhasil disimpan!";
 }
 
+async function saveSimulationResult(correct) {
+  if (!supabaseClient) {
+    return "Supabase belum terhubung.";
+  }
+
+  const {
+    data: { user },
+    error: authError
+  } = await supabaseClient.auth.getUser();
+
+  if (authError) throw authError;
+
+  if (!user) {
+    return "Login untuk menyimpan riwayat simulasi.";
+  }
+
+  const totalQuestions = activeList.length;
+
+  const answersData = activeList.map((q, i) => ({
+    question_id: q.id,
+    topic: q.topic,
+    selected_answer: answers[i] || null,
+    correct_answer: q.answer,
+    is_correct: answers[i] === q.answer
+  }));
+
+  const durationSeconds = Math.max(0, 1800 - seconds);
+
+  const { error: saveError } = await supabaseClient
+    .from("simulation_results")
+    .insert({
+      user_id: user.id,
+      score: totalQuestions > 0
+        ? Math.round((correct / totalQuestions) * 100)
+        : 0,
+      total_questions: totalQuestions,
+      correct_answers: correct,
+      duration_seconds: durationSeconds,
+      answers: answersData
+    });
+
+  if (saveError) throw saveError;
+
+  return "Hasil simulasi berhasil disimpan!";
+}
 
 async function finishExam(auto) {
   clearInterval(clock);
@@ -107,14 +152,23 @@ async function finishExam(auto) {
     if (answers[i] === q.answer) correct++;
   });
 
-  let progressStatus = "";
+  let saveStatus = "";
 
   if (mode === "practice") {
     try {
-      progressStatus = await savePracticeProgress();
+      saveStatus = await savePracticeProgress();
     } catch (error) {
       console.error("Gagal menyimpan progres:", error);
-      progressStatus = "Gagal menyimpan progres: " + error.message;
+      saveStatus = "Gagal menyimpan progres: " + error.message;
+    }
+  }
+
+  if (mode === "simulation") {
+    try {
+      saveStatus = await saveSimulationResult(correct);
+    } catch (error) {
+      console.error("Gagal menyimpan simulasi:", error);
+      saveStatus = "Gagal menyimpan simulasi: " + error.message;
     }
   }
 
@@ -127,7 +181,7 @@ async function finishExam(auto) {
     } · Tidak dijawab ${
       answers.filter(a => !a).length
     }${auto ? " · Waktu habis" : ""}${
-      progressStatus ? " · " + progressStatus : ""
+      saveStatus ? " · " + saveStatus : ""
     }`;
 
   $("#result-review").innerHTML = activeList.map((q, i) =>
@@ -138,7 +192,6 @@ async function finishExam(auto) {
 
   $("#result-dialog").showModal();
 }
-
 
 let supabaseClient = null;
 
