@@ -211,3 +211,8 @@ $("#auth-btn").addEventListener("click", async () => {
 load().then(render);
 // Simulation draws from the currently loaded question bank.
 activeList=[...questions];
+
+$("#close-result").addEventListener("click", () => {
+  $("#result-dialog").close();
+  window.location.hash = "#beranda";
+});
