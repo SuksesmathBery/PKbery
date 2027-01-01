@@ -441,16 +441,16 @@ topicsBox.innerHTML = topicNames.map(topic => {
 }).join("");
 
 const rankedTopics = topicNames
-  .map(topic => DIL0).join("");` harus langsung ada baris kosong, lalu `const rankedTopics = topicNames`.
+  .map(topic => {
     const item = topicStats[topic];
 
     return {
       topic,
       attempted: item.attempted,
       correct: item.correct,
-      accuracy: Math.round(
-        (item.correct / item.attempted) * 100
-      )
+      accuracy: item.attempted
+        ? Math.round((item.correct / item.attempted) * 100)
+        : 0
     };
   })
   .sort((a, b) => a.accuracy - b.accuracy);
