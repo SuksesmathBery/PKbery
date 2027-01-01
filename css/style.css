@@ -215,3 +215,7 @@ body.tour-active #menu-toggle{
 .profile-label{font-size:9px;font-weight:800;letter-spacing:1px;color:var(--muted)}
 .account{display:flex;align-items:center;gap:10px}
 @media(max-width:760px){.account{gap:7px}.account #user-label{max-width:125px;font-size:10px}.profile-label{font-size:8px}}
+
+/* Hide protected pages before the session check finishes */
+body:not(.login-page):not(.auth-ready){visibility:hidden}
+body.auth-ready{visibility:visible}
