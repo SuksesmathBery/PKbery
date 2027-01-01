@@ -394,25 +394,58 @@ const weaknessBox = $("#weakness-analysis");
       return;
     }
 
-    topicsBox.innerHTML = topicNames.map(topic => {
-      const item = topicStats[topic];
-      const percentage = item.attempted
-        ? Math.round((item.correct / item.attempted) * 100)
-        : 0;
+    
+topicsBox.innerHTML = topicNames.map(topic => {
+  const item = topicStats[topic];
 
-      return `
-        <div style="margin:18px 0;">
-          <div style="display:flex;justify-content:space-between;gap:10px;">
-            <strong>${escapeHtml(topic)}</strong>
-            <span>${percentage}%</span>
-          </div>
-          <div style="height:8px;background:var(--line);border-radius:10px;margin-top:8px;overflow:hidden;">
-            <div style="height:100%;width:${percentage}%;background:var(--blue);border-radius:10px;"></div>
-          </div>
-          <small>${item.correct} benar dari ${item.attempted} soal dijawab</small>
-        </div>
-      `;
-    }).join("");
+  const percentage = item.attempted
+    ? Math.round((item.correct / item.attempted) * 100)
+    : 0;
+
+  let status = "";
+  let statusColor = "";
+
+  if (item.attempted < 3) {
+    status = "Data belum cukup";
+    statusColor = "#64748b";
+  } else if (percentage >= 85) {
+    status = "Sangat baik";
+    statusColor = "#16a34a";
+  } else if (percentage >= 70) {
+    status = "Cukup baik";
+    statusColor = "#2563eb";
+  } else {
+    status = "Perlu latihan";
+    statusColor = "#d97706";
+  }
+
+  return `
+    <div style="margin:18px 0;">
+      <div style="display:flex;justify-content:space-between;gap:10px;">
+        <strong>${escapeHtml(topic)}</strong>
+        <strong>${percentage}%</strong>
+      </div>
+
+      <div style="height:8px;background:var(--line);border-radius:10px;margin-top:8px;overflow:hidden;">
+        <div style="height:100%;width:${percentage}%;background:var(--blue);border-radius:10px;"></div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;gap:10px;margin-top:8px;flex-wrap:wrap;">
+        <small>${item.correct} benar dari ${item.attempted} soal</small>
+        <strong style="color:${statusColor};font-size:12px;">
+          ${status}
+        </strong>
+      </div>
+    </div>
+  `;
+}).join("");
+```
+
+4. Klik **Commit changes**.
+
+**Penting:** Jangan menghapus kode `rankedTopics` dan analisis kelemahan yang berada tepat setelah blok ini.
+
+Kalau sudah, bilang **sudahh**. Kita tes hasilnya!
     
 const rankedTopics = topicNames
   .map(topic => {
