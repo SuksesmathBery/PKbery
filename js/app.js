@@ -542,7 +542,7 @@ if (
 
 function setUser(user) {
   $("#user-label").textContent = user?.email || "Belum masuk";
-  $("#auth-btn").textContent = user ? "Keluar" : "Masuk";
+  $("#auth-btn").textContent = "Keluar";
 
   loadSimulationHistory();
   loadDashboard();
@@ -580,14 +580,14 @@ $("#sign-up").onclick = async e => {
 };
 
 $("#auth-btn").addEventListener("click", async () => {
-  if ($("#auth-btn").textContent === "Keluar") {
-    if (supabaseClient) {
-      await supabaseClient.auth.signOut();
+  if (supabaseClient) {
+    const { error } = await supabaseClient.auth.signOut();
+    if (error) {
+      alert("Gagal keluar: " + error.message);
+      return;
     }
-    $("#auth-dialog").close();
-  } else {
-    $("#auth-dialog").showModal();
   }
+  window.location.replace("login.html");
 });
 
 load().then(render);
