@@ -211,3 +211,7 @@ body.tour-active #menu-toggle{
 .login-message{min-height:20px;margin:14px 0 0;color:var(--blue);font-size:12px;line-height:1.6}
 .login-footer{border-top:1px solid var(--line);padding-top:18px;margin:15px 0 0;color:var(--muted);font-size:10px;text-align:center}
 .account #user-label{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:700;color:var(--navy)}
+
+.profile-label{font-size:9px;font-weight:800;letter-spacing:1px;color:var(--muted)}
+.account{display:flex;align-items:center;gap:10px}
+@media(max-width:760px){.account{gap:7px}.account #user-label{max-width:125px;font-size:10px}.profile-label{font-size:8px}}
