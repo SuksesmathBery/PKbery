@@ -1,0 +1,47 @@
+[
+  {
+    "id": "pk001",
+    "topic": "Bilangan",
+    "level": "Dasar",
+    "prompt": "Jika 3x + 5 = 20, nilai x adalah ....",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "answer": "C",
+    "explanation": "3x + 5 = 20, sehingga 3x = 15 dan x = 5."
+  },
+  {
+    "id": "pk002",
+    "topic": "Aljabar",
+    "level": "Menengah",
+    "prompt": "Jika a + b = 12 dan ab = 32, nilai a² + b² adalah ....",
+    "options": [
+      "64",
+      "72",
+      "80",
+      "96",
+      "112"
+    ],
+    "answer": "C",
+    "explanation": "a²+b²=(a+b)²−2ab=144−64=80."
+  },
+  {
+    "id": "pk003",
+    "topic": "Perbandingan",
+    "level": "Dasar",
+    "prompt": "Perbandingan banyak buku Ani dan Budi adalah 3:5. Jika jumlahnya 40 buku, banyak buku Budi adalah ....",
+    "options": [
+      "15",
+      "20",
+      "24",
+      "25",
+      "30"
+    ],
+    "answer": "D",
+    "explanation": "Total bagian 8. Satu bagian 40/8=5, jadi Budi memiliki 25 buku."
+  }
+]
