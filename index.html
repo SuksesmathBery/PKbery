@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Platform latihan Pengetahuan Kuantitatif SNBT.">
-  <title>PKbery — Latihan Pengetahuan Kuantitatif</title>
+  <title>Beranda | PKbery</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body>
+<body data-page="home">
   <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">PK</span><span>PK<span class="brand-light">bery</span><small>LATIHAN PENGETAHUAN KUANTITATIF</small></span></a>
+    <a class="brand" href="index.html"><span class="brand-mark">PK</span><span>PK<span class="brand-light">bery</span><small>LATIHAN PENGETAHUAN KUANTITATIF</small></span></a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="side-menu">
       <span></span><span></span><span></span>
     </button>
@@ -23,11 +23,11 @@
       <button class="menu-close" id="menu-close" type="button" aria-label="Tutup menu">×</button>
     </div>
     <nav class="side-menu-links" aria-label="Navigasi utama">
-      <a href="#beranda"><span>⌂</span>Beranda</a>
-      <a href="#materi"><span>∑</span>Latihan Materi <small>FREE</small></a>
-      <a href="#simulasi"><span>◷</span>Simulasi <small>FREE</small></a>
-      <a href="#dashboard"><span>▥</span>Dashboard</a>
-      <a href="#riwayat"><span>↺</span>Riwayat Simulasi</a>
+      <a href="index.html"><span>⌂</span>Beranda</a>
+      <a href="latihan.html"><span>∑</span>Latihan Materi <small>FREE</small></a>
+      <a href="simulasi.html"><span>◷</span>Simulasi <small>FREE</small></a>
+      <a href="dashboard.html"><span>▥</span>Dashboard</a>
+      <a href="riwayat.html"><span>↺</span>Riwayat Simulasi</a>
     </nav>
     <div class="side-menu-premium">
       <span class="premium-label">PKBERY PREMIUM</span>
@@ -35,15 +35,15 @@
       <span class="premium-coming">SEGERA HADIR</span>
     </div>
     <p class="side-menu-foot">Belajar dengan terarah.</p>
-  </aside>
+  </aside>\n  <div class="tour-overlay" id="tour-overlay" aria-hidden="true"><div class="tour-tip"><span class="tour-arrow">↖</span><strong>Klik ini!</strong><small>Buka menu untuk menjelajahi PKbery.</small></div></div>
   <main>
-    <section class="hero" id="beranda">
-      <div class="hero-copy"><span class="eyebrow">PERSIAPAN SNBT • PENGETAHUAN KUANTITATIF</span>
-        <h1>Latihan terarah.<br><em>Pahami setiap soal.</em></h1>
-        <p>Asah kemampuan kuantitatif melalui latihan per materi dan simulasi dengan antarmuka ujian yang fokus.</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="#materi">Mulai latihan <span>→</span></a><a class="text-link" href="#simulasi">Lihat simulasi</a></div>
+    <section class="hero home-hero" id="beranda">
+      <div class="home-branding">
+        <h1>PKbery</h1>
+        <div class="tiktok-handle"><span class="tiktok-mark">♪</span><span>@learnmathwithwr</span></div>
+        <button class="explore-trigger" id="explore-trigger" type="button">Ingin eksplor? <span>→</span></button>
+        <p class="home-tagline">Temukan ruang belajarmu dan mulai perjalanan menuju SNBT.</p>
       </div>
-      <div class="hero-panel"><div class="panel-top"><span>PKBERY</span><span class="live-dot">● SIAP</span></div><div class="panel-number">01<span>/</span>20</div><div class="panel-rule"></div><p>Bangun pemahaman konsep, lalu uji kesiapanmu.</p><div class="mini-stats"><div><b>Materi</b><small>Terstruktur</small></div><div><b>Mode</b><small>Latihan & simulasi</small></div></div></div>
     </section>
     <section class="section" id="materi">
       <div class="section-heading"><div><span class="eyebrow">BANK SOAL</span><h2>Latihan per materi</h2><p>Pilih topik untuk mulai berlatih.</p></div><span class="muted" id="question-count"></span></div>
