@@ -74,3 +74,27 @@
     align-items: flex-start;
   }
 }
+
+
+/* HAMBURGER MENU & SIDEBAR */
+.menu-toggle{width:42px;height:42px;border:1px solid var(--line);border-radius:9px;background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;flex-shrink:0}
+.menu-toggle span{display:block;width:18px;height:2px;border-radius:3px;background:var(--navy)}
+.menu-overlay{position:fixed;inset:0;background:#0b1d33a8;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:19}
+.side-menu{position:fixed;z-index:20;inset:0 auto 0 0;width:min(340px,86vw);padding:28px 24px;background:#fff;box-shadow:15px 0 45px #10233d20;transform:translateX(-105%);transition:transform .28s ease;display:flex;flex-direction:column}
+body.menu-open .side-menu{transform:translateX(0)}
+body.menu-open .menu-overlay{opacity:1;visibility:visible}
+.side-menu-head{display:flex;align-items:flex-start;justify-content:space-between;padding-bottom:25px;border-bottom:1px solid var(--line)}
+.side-menu-head h2{font-size:23px;margin:7px 0 0}
+.menu-close{border:0;background:#f1f5f9;border-radius:8px;width:34px;height:34px;font-size:24px;color:var(--navy);cursor:pointer}
+.side-menu-links{display:grid;gap:7px;padding:22px 0}
+.side-menu-links a{display:flex;align-items:center;gap:13px;padding:13px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:600}
+.side-menu-links a:hover{background:#edf4fc;color:var(--blue)}
+.side-menu-links a span{width:22px;text-align:center;font-size:17px;color:var(--blue)}
+.side-menu-links a small{margin-left:auto;padding:4px 7px;border-radius:5px;background:#e8f5ee;color:#168052;font-size:9px;font-weight:800;letter-spacing:.5px}
+.side-menu-premium{margin-top:8px;padding:17px;border:1px solid #e8d7a9;border-radius:10px;background:#fffbef}
+.premium-label{font-size:10px;letter-spacing:1px;font-weight:800;color:#946b16}
+.side-menu-premium p{font-size:12px;line-height:1.6;color:#76643d}
+.premium-coming{font-size:9px;font-weight:800;letter-spacing:.8px;color:#946b16}
+.side-menu-foot{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+@media(min-width:761px){.topbar{justify-content:flex-start;gap:18px}.account{margin-left:auto}}
+@media(max-width:760px){.topbar{flex-wrap:nowrap;justify-content:flex-start}.account{margin-left:auto}.brand small{font-size:7px}}
