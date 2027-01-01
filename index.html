@@ -11,7 +11,12 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#"><span class="brand-mark">PK</span><span>PK<span class="brand-light">bery</span><small>LATIHAN PENGETAHUAN KUANTITATIF</small></span></a>
-    <nav><a href="#beranda" class="active">Beranda</a><a href="#materi">Latihan Materi</a><a href="#simulasi">Simulasi</a></nav>
+    <nav>
+  <a href="#beranda" class="active">Beranda</a>
+  <a href="#materi">Latihan Materi</a>
+  <a href="#simulasi">Simulasi</a>
+  <a href="#riwayat">Riwayat</a>
+</nav>
     <div class="account"><span id="user-label">Belum masuk</span><button class="btn btn-outline" id="auth-btn">Masuk</button></div>
   </header>
   <main>
@@ -27,7 +32,40 @@
       <div class="section-heading"><div><span class="eyebrow">BANK SOAL</span><h2>Latihan per materi</h2><p>Pilih topik untuk mulai berlatih.</p></div><span class="muted" id="question-count"></span></div>
       <div class="topic-grid" id="topic-grid"></div>
     </section>
-    <section class="simulation-band" id="simulasi"><div><span class="eyebrow">UJI KESIAPAN</span><h2>Mode simulasi</h2><p>Kerjakan satu set soal dengan timer, navigasi nomor, penanda ragu, dan pengumpulan jawaban.</p></div><button class="btn btn-primary" id="start-sim">Mulai simulasi <span>→</span></button></section>
+    <section class="section" id="riwayat">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">PERKEMBANGAN BELAJAR</span>
+      <h2>Riwayat Simulasi</h2>
+      <p>Lihat hasil dan perkembangan latihan simulasimu.</p>
+    </div>
+
+    <button class="btn btn-outline" id="refresh-history">
+      ↻ Perbarui
+    </button>
+  </div>
+
+  <div class="history-stats">
+    <div class="history-card">
+      <span>Total simulasi</span>
+      <strong id="history-total">0</strong>
+    </div>
+
+    <div class="history-card">
+      <span>Rata-rata nilai</span>
+      <strong id="history-average">0</strong>
+    </div>
+
+    <div class="history-card">
+      <span>Nilai tertinggi</span>
+      <strong id="history-best">0</strong>
+    </div>
+  </div>
+
+  <div class="history-list" id="history-list">
+    <p>Login untuk melihat riwayat simulasi.</p>
+  </div>
+</section>
     <section class="section admin-section" id="admin"><div class="section-heading"><div><span class="eyebrow">PENGELOLAAN KONTEN</span><h2>Panel bank soal</h2><p>Kelola soal di perangkat ini, lalu ekspor JSON untuk memperbarui bank soal di GitHub.</p></div><span class="admin-note">ADMIN / EDITOR</span></div>
       <div class="admin-tools"><button class="btn btn-primary" id="add-question">＋ Tambah soal</button><button class="btn btn-outline" id="export-json">Ekspor JSON</button><label class="btn btn-outline file-btn">Impor JSON<input type="file" id="import-json" accept=".json,application/json"></label><button class="btn btn-quiet" id="reset-data">Pulihkan data awal</button></div>
       <p class="notice">Catatan: panel awal ini menyimpan perubahan di browser yang sedang digunakan. Untuk menerbitkan perubahan bagi semua pengunjung, ekspor JSON lalu ganti <code>data/questions.json</code> di repository GitHub. Login akun dan sinkronisasi lintas perangkat perlu dikonfigurasi melalui Supabase (petunjuk ada di README).</p>
