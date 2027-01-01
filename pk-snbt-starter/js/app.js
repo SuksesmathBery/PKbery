@@ -37,12 +37,75 @@ $("#finish-exam").onclick=()=>{if(confirm("Akhiri simulasi sekarang?"))finishExa
 function finishExam(auto){clearInterval(clock);$("#exam-dialog").close();let correct=0;activeList.forEach((q,i)=>{if(answers[i]===q.answer)correct++;});$("#result-score").textContent=`${correct} / ${activeList.length}`;$("#result-detail").textContent=`Benar ${correct} · Salah ${answers.filter((a,i)=>a&&a!==activeList[i].answer).length} · Tidak dijawab ${answers.filter(a=>!a).length}${auto?" · Waktu habis":""}`;$("#result-review").innerHTML=activeList.map((q,i)=>`<p><b>${i+1}. ${escapeHtml(q.prompt)}</b><br>Jawabanmu: ${answers[i]||"Kosong"} · Kunci: ${q.answer}<br>${escapeHtml(q.explanation||"Pembahasan belum tersedia.")}</p>`).join("");$("#result-dialog").showModal();}
 $("#close-result").onclick=()=>$("#result-dialog").close();
 $("#auth-btn").onclick=()=>$("#auth-dialog").showModal();
-let supabase=null;
-if(window.APP_CONFIG?.SUPABASE_URL&&window.APP_CONFIG?.SUPABASE_ANON_KEY&&window.supabase){supabase=window.supabase.createClient(APP_CONFIG.SUPABASE_URL,APP_CONFIG.SUPABASE_ANON_KEY);supabase.auth.getSession().then(({data})=>setUser(data.session?.user));supabase.auth.onAuthStateChange((_e,s)=>setUser(s?.user));}
-function setUser(user){$("#user-label").textContent=user?.email||"Belum masuk";$("#auth-btn").textContent=user?"Keluar":"Masuk";}
-$("#sign-in").onclick=async e=>{e.preventDefault();if(!supabase){$("#auth-message").textContent="Supabase belum dikonfigurasi. Lihat README.md.";return;}const {error}=await supabase.auth.signInWithPassword({email:$("#auth-email").value,password:$("#auth-password").value});$("#auth-message").textContent=error?.message||"Berhasil masuk.";};
-$("#sign-up").onclick=async e=>{e.preventDefault();if(!supabase){$("#auth-message").textContent="Supabase belum dikonfigurasi. Lihat README.md.";return;}const {error}=await supabase.auth.signUp({email:$("#auth-email").value,password:$("#auth-password").value});$("#auth-message").textContent=error?.message||"Periksa email untuk konfirmasi akun.";};
-$("#auth-btn").addEventListener("click",async()=>{if(supabase&&$("#auth-btn").textContent==="Keluar"){await supabase.auth.signOut();$("#auth-dialog").close();}});
+
+let supabaseClient = null;
+
+if (
+  window.APP_CONFIG?.SUPABASE_URL &&
+  window.APP_CONFIG?.SUPABASE_ANON_KEY &&
+  window.supabase
+) {
+  supabaseClient = window.supabase.createClient(
+    APP_CONFIG.SUPABASE_URL,
+    APP_CONFIG.SUPABASE_ANON_KEY
+  );
+
+  supabaseClient.auth.getSession().then(({ data }) => {
+    setUser(data.session?.user);
+  });
+
+  supabaseClient.auth.onAuthStateChange((_e, session) => {
+    setUser(session?.user);
+  });
+}
+
+function setUser(user) {
+  $("#user-label").textContent = user?.email || "Belum masuk";
+  $("#auth-btn").textContent = user ? "Keluar" : "Masuk";
+}
+
+$("#sign-in").onclick = async e => {
+  e.preventDefault();
+
+  if (!supabaseClient) {
+    $("#auth-message").textContent =
+      "Supabase belum dikonfigurasi. Lihat README.md.";
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email: $("#auth-email").value,
+    password: $("#auth-password").value
+  });
+
+  $("#auth-message").textContent = error?.message || "Berhasil masuk.";
+};
+
+$("#sign-up").onclick = async e => {
+  e.preventDefault();
+
+  if (!supabaseClient) {
+    $("#auth-message").textContent =
+      "Supabase belum dikonfigurasi. Lihat README.md.";
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.signUp({
+    email: $("#auth-email").value,
+    password: $("#auth-password").value
+  });
+
+  $("#auth-message").textContent =
+    error?.message || "Periksa email untuk konfirmasi akun.";
+};
+
+$("#auth-btn").addEventListener("click", async () => {
+  if (supabaseClient && $("#auth-btn").textContent === "Keluar") {
+    await supabaseClient.auth.signOut();
+    $("#auth-dialog").close();
+  }
+});
+
 load().then(render);
 // Simulation draws from the currently loaded question bank.
 activeList=[...questions];
