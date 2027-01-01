@@ -1,5 +1,5 @@
 
 window.APP_CONFIG = {
-  SUPABASE_URL: "MASUKKAN_PROJECT_URL_KAMU",
-  SUPABASE_ANON_KEY: "MASUKKAN_PUBLISHABLE_KEY_KAMU"
+  SUPABASE_URL: "https://hbkedddueopybhqenfee.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_jQM4a9J3ECcPdkZHd8iJ7g_lotnyYKs"
 };
