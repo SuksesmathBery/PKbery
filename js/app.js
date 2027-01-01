@@ -275,8 +275,9 @@ async function loadSimulationHistory() {
 
 
 async function loadDashboard() {
-  const chart = $("#dashboard-chart");
-  const topicsBox = $("#dashboard-topics");
+const chart = $("#dashboard-chart");
+const topicsBox = $("#dashboard-topics");
+const weaknessBox = $("#weakness-analysis");
 
   if (!chart || !topicsBox) return;
 
@@ -412,6 +413,53 @@ async function loadDashboard() {
         </div>
       `;
     }).join("");
+    
+const rankedTopics = topicNames
+  .map(topic => {
+    const item = topicStats[topic];
+
+    return {
+      topic,
+      attempted: item.attempted,
+      correct: item.correct,
+      accuracy: Math.round(
+        (item.correct / item.attempted) * 100
+      )
+    };
+  })
+  .sort((a, b) => a.accuracy - b.accuracy);
+
+const priorities = rankedTopics.filter(
+  item => item.attempted >= 3 && item.accuracy < 70
+);
+
+if (!rankedTopics.length) {
+  weaknessBox.textContent = "Belum ada data untuk dianalisis.";
+} else if (!priorities.length) {
+  weaknessBox.innerHTML = `
+    <p>Belum ditemukan materi dengan kelemahan yang cukup konsisten.</p>
+    <p class="muted">
+      Terus berlatih agar analisis semakin akurat.
+    </p>
+  `;
+} else {
+  weaknessBox.innerHTML = priorities.map(item => `
+    <div style="margin:15px 0;">
+      <strong>${escapeHtml(item.topic)}</strong>
+      <span style="float:right;color:#d97706;">
+        ${item.accuracy}%
+      </span>
+      <p class="muted">
+        ${item.correct} benar dari ${item.attempted} soal.
+      </p>
+      <p>
+        <strong>Rekomendasi:</strong>
+        Prioritaskan latihan materi ini.
+      </p>
+    </div>
+  `).join("");
+}
+
 
   } catch (error) {
     console.error("Gagal memuat dashboard:", error);
