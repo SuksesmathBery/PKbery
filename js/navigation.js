@@ -20,12 +20,24 @@
     if (tour) tour.setAttribute("aria-hidden", "true");
   }
 
+  function positionSpotlight() {
+    if (!toggle || !tour) return;
+    const rect = toggle.getBoundingClientRect();
+    tour.style.setProperty("--spot-x", `${rect.left + rect.width / 2}px`);
+    tour.style.setProperty("--spot-y", `${rect.top + rect.height / 2}px`);
+  }
+
   if (explore) {
     explore.addEventListener("click", () => {
+      positionSpotlight();
       document.body.classList.add("tour-active");
       if (tour) tour.setAttribute("aria-hidden", "false");
     });
   }
+
+  window.addEventListener("resize", () => {
+    if (document.body.classList.contains("tour-active")) positionSpotlight();
+  });
 
   toggle.addEventListener("click", () => {
     endTour();
