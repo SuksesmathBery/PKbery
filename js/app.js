@@ -439,16 +439,9 @@ topicsBox.innerHTML = topicNames.map(topic => {
     </div>
   `;
 }).join("");
-```
 
-4. Klik **Commit changes**.
-
-**Penting:** Jangan menghapus kode `rankedTopics` dan analisis kelemahan yang berada tepat setelah blok ini.
-
-Kalau sudah, bilang **sudahh**. Kita tes hasilnya!
-    
 const rankedTopics = topicNames
-  .map(topic => {
+  .map(topic => DIL0).join("");` harus langsung ada baris kosong, lalu `const rankedTopics = topicNames`.
     const item = topicStats[topic];
 
     return {
