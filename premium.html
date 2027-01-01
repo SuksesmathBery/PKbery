@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Platform latihan Pengetahuan Kuantitatif SNBT.">
+  <title>PKbery Premium | PKbery</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="premium">
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">PK</span><span>PK<span class="brand-light">bery</span><small>LATIHAN PENGETAHUAN KUANTITATIF</small></span></a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="side-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="account"><span id="user-label">Belum masuk</span><button class="btn btn-outline" id="auth-btn">Masuk</button></div>
+  </header>
+  <div class="menu-overlay" id="menu-overlay"></div>
+  <aside class="side-menu" id="side-menu" aria-hidden="true">
+    <div class="side-menu-head">
+      <div><span class="eyebrow">NAVIGASI PKBERY</span><h2>Menu utama</h2></div>
+      <button class="menu-close" id="menu-close" type="button" aria-label="Tutup menu">×</button>
+    </div>
+    <nav class="side-menu-links" aria-label="Navigasi utama">
+      <a href="index.html"><span>⌂</span>Beranda</a>
+      <a href="latihan.html"><span>∑</span>Latihan Materi <small>FREE</small></a>
+      <a href="simulasi.html"><span>◷</span>Simulasi <small>FREE</small></a>
+      <a href="dashboard.html"><span>▥</span>Dashboard</a>
+      <a href="riwayat.html"><span>↺</span>Riwayat Simulasi</a>
+    </nav>
+    <div class="side-menu-premium">
+      <span class="premium-label">PKBERY PREMIUM</span>
+      <p>Akses latihan dan fitur Premium akan hadir di sini.</p>
+      <span class="premium-coming">SEGERA HADIR</span>
+    </div>
+    <p class="side-menu-foot">Belajar dengan terarah.</p>
+  </aside>
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-copy"><span class="eyebrow">PERSIAPAN SNBT • PENGETAHUAN KUANTITATIF</span>
+        <h1>Latihan terarah.<br><em>Pahami setiap soal.</em></h1>
+        <p>Asah kemampuan kuantitatif melalui latihan per materi dan simulasi dengan antarmuka ujian yang fokus.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#materi">Mulai latihan <span>→</span></a><a class="text-link" href="#simulasi">Lihat simulasi</a></div>
+      </div>
+      <div class="hero-panel"><div class="panel-top"><span>PKBERY</span><span class="live-dot">● SIAP</span></div><div class="panel-number">01<span>/</span>20</div><div class="panel-rule"></div><p>Bangun pemahaman konsep, lalu uji kesiapanmu.</p><div class="mini-stats"><div><b>Materi</b><small>Terstruktur</small></div><div><b>Mode</b><small>Latihan & simulasi</small></div></div></div>
+    </section>
+    <section class="section premium-page" id="premium-page">
+      <div class="premium-hero">
+        <span class="eyebrow">PKBERY PREMIUM</span>
+        <h1>Belajar lebih jauh.</h1>
+        <p>Halaman Premium sedang dipersiapkan. Informasi paket, deskripsi, dan harga akan dapat diatur melalui panel pengelola nantinya.</p>
+        <span class="premium-coming">SEGERA HADIR</span>
+      </div>
+    </section>\n    <section class="section" id="materi">
+      <div class="section-heading"><div><span class="eyebrow">BANK SOAL</span><h2>Latihan per materi</h2><p>Pilih topik untuk mulai berlatih.</p></div><span class="muted" id="question-count"></span></div>
+      <div class="topic-grid" id="topic-grid"></div>
+    </section>
+    <section class="simulation-band" id="simulasi">
+  <div>
+    <span class="eyebrow">UJI KESIAPANMU</span>
+    <h2>Simulasi Pengetahuan Kuantitatif</h2>
+    <p>Kerjakan soal dalam suasana simulasi ujian dengan batas waktu.</p>
+  </div>
+  <button class="btn btn-primary" id="start-sim">
+    Mulai simulasi →
+  </button>
+</section>
+    <section class="section" id="dashboard">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">ANALISIS PERFORMA</span>
+      <h2>Dashboard Belajarku</h2>
+      <p>Pantau perkembangan kemampuan Pengetahuan Kuantitatifmu.</p>
+    </div>
+    <button class="btn btn-outline" id="refresh-dashboard">
+      ↻ Perbarui
+    </button>
+  </div>
+
+  <div class="history-stats">
+    <div class="history-card">
+      <span>Total soal dikerjakan</span>
+      <strong id="dashboard-attempted">0</strong>
+    </div>
+
+    <div class="history-card">
+      <span>Jawaban benar</span>
+      <strong id="dashboard-correct">0</strong>
+    </div>
+
+    <div class="history-card">
+      <span>Akurasi jawaban</span>
+      <strong id="dashboard-accuracy">0%</strong>
+    </div>
+  </div>
+
+  <div class="history-card">
+    <h3>Perkembangan Nilai Simulasi</h3>
+    <p class="muted">Grafik nilai dari simulasi yang telah dikerjakan.</p>
+    <div id="dashboard-chart">
+      <p>Login untuk melihat perkembangan nilai.</p>
+    </div>
+  </div>
+
+  <div class="history-card" style="margin-top: 20px;">
+    <h3>Performa per Materi</h3>
+    <p class="muted">Persentase jawaban benar berdasarkan materi.</p>
+    <div id="dashboard-topics">
+      <p>Belum ada data latihan.</p>
+    </div>
+  </div>
+      
+<div class="history-card" style="margin-top: 20px;">
+  <h3>Analisis Kelemahan Materi</h3>
+  <p class="muted">
+    Identifikasi materi yang perlu mendapatkan perhatian lebih.
+  </p>
+
+  <div id="weakness-analysis">
+    <p>Analisis akan muncul setelah data belajar tersedia.</p>
+  </div>
+</div>
+
+</section>
+    <section class="section" id="riwayat">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">PERKEMBANGAN BELAJAR</span>
+      <h2>Riwayat Simulasi</h2>
+      <p>Lihat hasil dan perkembangan latihan simulasimu.</p>
+    </div>
+
+    <button class="btn btn-outline" id="refresh-history">
+      ↻ Perbarui
+    </button>
+  </div>
+
+  <div class="history-stats">
+    <div class="history-card">
+      <span>Total simulasi</span>
+      <strong id="history-total">0</strong>
+    </div>
+
+    <div class="history-card">
+      <span>Rata-rata nilai</span>
+      <strong id="history-average">0</strong>
+    </div>
+
+    <div class="history-card">
+      <span>Nilai tertinggi</span>
+      <strong id="history-best">0</strong>
+    </div>
+  </div>
+
+  <div class="history-list" id="history-list">
+    <p>Login untuk melihat riwayat simulasi.</p>
+  </div>
+</section>
+    <section class="section admin-section" id="admin"><div class="section-heading"><div><span class="eyebrow">PENGELOLAAN KONTEN</span><h2>Panel bank soal</h2><p>Kelola soal di perangkat ini, lalu ekspor JSON untuk memperbarui bank soal di GitHub.</p></div><span class="admin-note">ADMIN / EDITOR</span></div>
+      <div class="admin-tools"><button class="btn btn-primary" id="add-question">＋ Tambah soal</button><button class="btn btn-outline" id="export-json">Ekspor JSON</button><label class="btn btn-outline file-btn">Impor JSON<input type="file" id="import-json" accept=".json,application/json"></label><button class="btn btn-quiet" id="reset-data">Pulihkan data awal</button></div>
+      <p class="notice">Catatan: panel awal ini menyimpan perubahan di browser yang sedang digunakan. Untuk menerbitkan perubahan bagi semua pengunjung, ekspor JSON lalu ganti <code>data/questions.json</code> di repository GitHub. Login akun dan sinkronisasi lintas perangkat perlu dikonfigurasi melalui Supabase (petunjuk ada di README).</p>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Materi</th><th>Soal</th><th>Kesulitan</th><th>Aksi</th></tr></thead><tbody id="admin-list"></tbody></table></div>
+    </section>
+  </main>
+  <footer><span>PKBERY</span><span>Belajar dengan terarah.</span></footer>
+  <dialog id="question-dialog"><form method="dialog" id="question-form"><div class="dialog-head"><h3 id="dialog-title">Tambah soal</h3><button class="icon-btn" value="cancel" aria-label="Tutup">×</button></div>
+    <input type="hidden" id="q-id"><label>Materi<select id="q-topic"><option>Bilangan</option><option>Aljabar</option><option>Perbandingan</option><option>Aritmetika Sosial</option><option>Geometri</option><option>Statistika dan Peluang</option><option>Fungsi</option><option>Lainnya</option></select></label>
+    <label>Tingkat kesulitan<select id="q-level"><option>Dasar</option><option>Menengah</option><option>HOTS</option></select></label>
+    <label>Pertanyaan<textarea id="q-prompt" rows="4" required></textarea></label>
+    <div class="option-fields"><label>A. <input id="q-a" required></label><label>B. <input id="q-b" required></label><label>C. <input id="q-c" required></label><label>D. <input id="q-d" required></label><label>E. <input id="q-e" required></label></div>
+    <label>Kunci jawaban<select id="q-answer"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label>
+    <label>Pembahasan<textarea id="q-explanation" rows="4"></textarea></label>
+    <div class="dialog-actions"><button class="btn btn-outline" value="cancel">Batal</button><button class="btn btn-primary" id="save-question" value="default">Simpan soal</button></div>
+  </form></dialog>
+  <dialog id="exam-dialog" class="exam-dialog"><div class="exam-shell"><header class="exam-head"><div><b>SIMULASI PENGETAHUAN KUANTITATIF</b><small id="exam-progress">Soal 1 dari 20</small></div><div class="timer" id="timer">30:00</div><button class="btn btn-outline" id="finish-exam">Selesai</button></header><div class="exam-body"><section class="exam-question"><div class="question-meta"><span id="exam-topic"></span><span id="exam-level"></span></div><h2 id="exam-prompt"></h2><div class="exam-options" id="exam-options"></div><div class="exam-bottom"><button class="btn btn-quiet" id="flag-question">☆ Tandai ragu</button><div><button class="btn btn-outline" id="prev-question">Sebelumnya</button> <button class="btn btn-primary" id="next-question">Selanjutnya →</button></div></div></section><aside class="question-nav"><b>NAVIGASI SOAL</b><p>Pilih nomor untuk berpindah.</p><div id="number-grid"></div><div class="legend"><span>● Terjawab</span><span>☆ Ditandai</span></div></aside></div></div></dialog>
+  <dialog id="result-dialog"><div class="result-box"><span class="eyebrow">SIMULASI SELESAI</span><h2>Hasil latihanmu</h2><div class="result-score" id="result-score"></div><p id="result-detail"></p><div id="result-review"></div><button class="btn btn-primary" id="close-result">Kembali ke beranda</button></div></dialog>
+  <dialog id="auth-dialog"><form method="dialog" class="auth-box"><div class="dialog-head"><h3>Akses akun</h3><button class="icon-btn" value="cancel">×</button></div><p>Login akun akan aktif setelah konfigurasi Supabase pada berkas <code>js/config.js</code>.</p><label>Email<input type="email" id="auth-email" placeholder="nama@email.com"></label><label>Password<input type="password" id="auth-password" placeholder="Minimal 6 karakter"></label><button class="btn btn-primary" id="sign-in" value="default">Masuk</button><button class="btn btn-outline" id="sign-up" value="default">Buat akun</button><p class="muted" id="auth-message"></p></form></dialog>
+  <script src="js/config.js"></script><script src="js/app.js"></script><script src="js/navigation.js"></script>
+</body></html>
