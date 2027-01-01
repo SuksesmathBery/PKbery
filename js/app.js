@@ -479,9 +479,17 @@ if (!rankedTopics.length) {
         ${item.correct} benar dari ${item.attempted} soal.
       </p>
       <p>
-        <strong>Rekomendasi:</strong>
-        Prioritaskan latihan materi ini.
-      </p>
+  <strong>Rekomendasi:</strong>
+  Prioritaskan latihan materi ini.
+</p>
+
+<button
+  class="btn btn-primary"
+  data-recommend-topic="${escapeHtml(item.topic)}"
+  style="margin-top:8px;"
+>
+  Latihan materi ini →
+</button>
     </div>
   `).join("");
 }
