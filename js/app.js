@@ -193,91 +193,154 @@ async function finishExam(auto) {
   $("#result-dialog").showModal();
 }
 
-async function loadSimulationHistory() {
-  const list = $("#history-list");
-  if (!list) return;
+
+async function loadDashboard() {
+  const chart = $("#dashboard-chart");
+  const topicsBox = $("#dashboard-topics");
+
+  if (!chart || !topicsBox) return;
 
   if (!supabaseClient) {
-    list.textContent = "Supabase belum terhubung.";
+    chart.textContent = "Supabase belum terhubung.";
+    topicsBox.textContent = "Supabase belum terhubung.";
     return;
   }
 
-  list.textContent = "Memuat riwayat simulasi...";
+  chart.textContent = "Memuat data...";
+  topicsBox.textContent = "Memuat data...";
 
-  const {
-    data: { user },
-    error: authError
-  } = await supabaseClient.auth.getUser();
+  try {
+    const {
+      data: { user },
+      error: authError
+    } = await supabaseClient.auth.getUser();
 
-  if (authError) {
-    list.textContent = "Gagal memeriksa akun: " + authError.message;
-    return;
-  }
+    if (authError) throw authError;
 
-  if (!user) {
-    $("#history-total").textContent = "0";
-    $("#history-average").textContent = "0";
-    $("#history-best").textContent = "0";
-    list.textContent = "Login untuk melihat riwayat simulasi.";
-    return;
-  }
+    if (!user) {
+      $("#dashboard-attempted").textContent = "0";
+      $("#dashboard-correct").textContent = "0";
+      $("#dashboard-accuracy").textContent = "0%";
+      chart.textContent = "Login untuk melihat perkembangan nilai.";
+      topicsBox.textContent = "Login untuk melihat performa materi.";
+      return;
+    }
 
-  const { data, error } = await supabaseClient
-    .from("simulation_results")
-    .select("score, total_questions, correct_answers, duration_seconds, created_at")
-    .eq("user_id", user.id)
-    .order("created_at", { ascending: false });
+    const { data: progress, error: progressError } =
+      await supabaseClient
+        .from("user_progress")
+        .select("topic, attempted, correct")
+        .eq("user_id", user.id);
 
-  if (error) {
-    console.error("Gagal mengambil riwayat:", error);
-    list.textContent = "Gagal memuat riwayat: " + error.message;
-    return;
-  }
+    if (progressError) throw progressError;
 
-  const history = data || [];
+    const { data: simulations, error: simulationError } =
+      await supabaseClient
+        .from("simulation_results")
+        .select("score, answers, created_at")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: true });
 
-  $("#history-total").textContent = history.length;
+    if (simulationError) throw simulationError;
 
-  $("#history-average").textContent = history.length
-    ? Math.round(
-        history.reduce((sum, item) => sum + Number(item.score || 0), 0)
-        / history.length
-      )
-    : "0";
+    let attempted = 0;
+    let correct = 0;
 
-  $("#history-best").textContent = history.length
-    ? Math.max(...history.map(item => Number(item.score || 0)))
-    : "0";
+    const topicStats = {};
 
-  if (!history.length) {
-    list.textContent = "Belum ada riwayat simulasi.";
-    return;
-  }
+    (progress || []).forEach(item => {
+      attempted += Number(item.attempted || 0);
+      correct += Number(item.correct || 0);
 
-  list.innerHTML = history.map((item, index) => {
-    const date = new Date(item.created_at).toLocaleString("id-ID", {
-      dateStyle: "medium",
-      timeStyle: "short"
+      if (!topicStats[item.topic]) {
+        topicStats[item.topic] = { attempted: 0, correct: 0 };
+      }
+
+      topicStats[item.topic].attempted += Number(item.attempted || 0);
+      topicStats[item.topic].correct += Number(item.correct || 0);
     });
 
-    const duration = Math.max(0, Number(item.duration_seconds) || 0);
-    const minutes = Math.floor(duration / 60);
-    const seconds = duration % 60;
+    (simulations || []).forEach(simulation => {
+      (simulation.answers || []).forEach(answer => {
+        if (!answer.selected_answer) return;
 
-    return `
-      <div class="history-item">
-        <div>
-          <strong>Simulasi #${history.length - index}</strong>
-          <small>
-            ${date} · ${item.correct_answers}/${item.total_questions} benar
-            · ${minutes} menit ${seconds} detik
-          </small>
+        attempted++;
+
+        if (answer.is_correct) correct++;
+
+        const topic = answer.topic || "Lainnya";
+
+        if (!topicStats[topic]) {
+          topicStats[topic] = { attempted: 0, correct: 0 };
+        }
+
+        topicStats[topic].attempted++;
+
+        if (answer.is_correct) {
+          topicStats[topic].correct++;
+        }
+      });
+    });
+
+    const accuracy = attempted
+      ? Math.round((correct / attempted) * 100)
+      : 0;
+
+    $("#dashboard-attempted").textContent = attempted;
+    $("#dashboard-correct").textContent = correct;
+    $("#dashboard-accuracy").textContent = accuracy + "%";
+
+    if (!simulations || !simulations.length) {
+      chart.textContent = "Belum ada hasil simulasi.";
+    } else {
+      chart.innerHTML = `
+        <div style="display:flex;align-items:flex-end;gap:12px;min-height:180px;overflow-x:auto;padding:15px 5px;">
+          ${simulations.map((item, index) => `
+            <div style="min-width:48px;text-align:center;">
+              <strong>${Number(item.score) || 0}</strong>
+              <div style="height:${Math.max(5, Number(item.score) || 0)}px;background:var(--blue);border-radius:5px 5px 0 0;margin:8px auto 5px;width:28px;"></div>
+              <small>Sim ${index + 1}</small>
+            </div>
+          `).join("")}
         </div>
-        <span class="history-score">${item.score}/100</span>
-      </div>
-    `;
-  }).join("");
+      `;
+    }
+
+    const topicNames = Object.keys(topicStats);
+
+    if (!topicNames.length) {
+      topicsBox.textContent = "Belum ada data latihan.";
+      return;
+    }
+
+    topicsBox.innerHTML = topicNames.map(topic => {
+      const item = topicStats[topic];
+      const percentage = item.attempted
+        ? Math.round((item.correct / item.attempted) * 100)
+        : 0;
+
+      return `
+        <div style="margin:18px 0;">
+          <div style="display:flex;justify-content:space-between;gap:10px;">
+            <strong>${escapeHtml(topic)}</strong>
+            <span>${percentage}%</span>
+          </div>
+          <div style="height:8px;background:var(--line);border-radius:10px;margin-top:8px;overflow:hidden;">
+            <div style="height:100%;width:${percentage}%;background:var(--blue);border-radius:10px;"></div>
+          </div>
+          <small>${item.correct} benar dari ${item.attempted} soal dijawab</small>
+        </div>
+      `;
+    }).join("");
+
+  } catch (error) {
+    console.error("Gagal memuat dashboard:", error);
+    chart.textContent = "Gagal memuat dashboard: " + error.message;
+    topicsBox.textContent = "Periksa koneksi dan izin database.";
+  }
 }
+
+$("#refresh-dashboard").addEventListener("click", loadDashboard);
 
 $("#refresh-history").addEventListener("click", loadSimulationHistory);
 
