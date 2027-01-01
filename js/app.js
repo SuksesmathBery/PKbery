@@ -503,6 +503,19 @@ if (!rankedTopics.length) {
 }
 
 $("#refresh-dashboard").addEventListener("click", loadDashboard);
+$("#weakness-analysis").addEventListener("click", e => {
+  const button = e.target.closest("[data-recommend-topic]");
+
+  if (!button) return;
+
+  const topic = button.dataset.recommendTopic;
+
+  const recommendedQuestions = questions.filter(
+    q => q.topic === topic
+  );
+
+  openPractice(recommendedQuestions);
+});
 
 $("#refresh-history").addEventListener("click", loadSimulationHistory);
 
