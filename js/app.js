@@ -193,6 +193,94 @@ async function finishExam(auto) {
   $("#result-dialog").showModal();
 }
 
+async function loadSimulationHistory() {
+  const list = $("#history-list");
+  if (!list) return;
+
+  if (!supabaseClient) {
+    list.textContent = "Supabase belum terhubung.";
+    return;
+  }
+
+  list.textContent = "Memuat riwayat simulasi...";
+
+  const {
+    data: { user },
+    error: authError
+  } = await supabaseClient.auth.getUser();
+
+  if (authError) {
+    list.textContent = "Gagal memeriksa akun: " + authError.message;
+    return;
+  }
+
+  if (!user) {
+    $("#history-total").textContent = "0";
+    $("#history-average").textContent = "0";
+    $("#history-best").textContent = "0";
+    list.textContent = "Login untuk melihat riwayat simulasi.";
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from("simulation_results")
+    .select("score, total_questions, correct_answers, duration_seconds, created_at")
+    .eq("user_id", user.id)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Gagal mengambil riwayat:", error);
+    list.textContent = "Gagal memuat riwayat: " + error.message;
+    return;
+  }
+
+  const history = data || [];
+
+  $("#history-total").textContent = history.length;
+
+  $("#history-average").textContent = history.length
+    ? Math.round(
+        history.reduce((sum, item) => sum + Number(item.score || 0), 0)
+        / history.length
+      )
+    : "0";
+
+  $("#history-best").textContent = history.length
+    ? Math.max(...history.map(item => Number(item.score || 0)))
+    : "0";
+
+  if (!history.length) {
+    list.textContent = "Belum ada riwayat simulasi.";
+    return;
+  }
+
+  list.innerHTML = history.map((item, index) => {
+    const date = new Date(item.created_at).toLocaleString("id-ID", {
+      dateStyle: "medium",
+      timeStyle: "short"
+    });
+
+    const duration = Math.max(0, Number(item.duration_seconds) || 0);
+    const minutes = Math.floor(duration / 60);
+    const seconds = duration % 60;
+
+    return `
+      <div class="history-item">
+        <div>
+          <strong>Simulasi #${history.length - index}</strong>
+          <small>
+            ${date} · ${item.correct_answers}/${item.total_questions} benar
+            · ${minutes} menit ${seconds} detik
+          </small>
+        </div>
+        <span class="history-score">${item.score}/100</span>
+      </div>
+    `;
+  }).join("");
+}
+
+$("#refresh-history").addEventListener("click", loadSimulationHistory);
+
 let supabaseClient = null;
 
 if (
