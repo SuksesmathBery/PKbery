@@ -219,3 +219,7 @@ body.tour-active #menu-toggle{
 /* Hide protected pages before the session check finishes */
 body:not(.login-page):not(.auth-ready){visibility:hidden}
 body.auth-ready{visibility:visible}
+
+
+/* FIX: tagline halaman utama menjadi dua baris yang konsisten */
+.home-tagline span{display:block;white-space:nowrap}
