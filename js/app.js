@@ -198,9 +198,13 @@ $("#sign-up").onclick = async e => {
 };
 
 $("#auth-btn").addEventListener("click", async () => {
-  if (supabaseClient && $("#auth-btn").textContent === "Keluar") {
-    await supabaseClient.auth.signOut();
+  if ($("#auth-btn").textContent === "Keluar") {
+    if (supabaseClient) {
+      await supabaseClient.auth.signOut();
+    }
     $("#auth-dialog").close();
+  } else {
+    $("#auth-dialog").showModal();
   }
 });
 
