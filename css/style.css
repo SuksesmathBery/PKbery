@@ -145,3 +145,47 @@ body.tour-active #menu-toggle{position:relative;z-index:32;background:#fff;box-s
 @media(max-width:760px){
   .tour-tip{top:76px;left:12px}
 }
+
+/* HAMBURGER DENGAN LABEL MENU + SPOTLIGHT TUTORIAL */
+.menu-toggle{
+  width:auto;
+  min-width:92px;
+  height:42px;
+  padding:0 12px;
+  flex-direction:row;
+  gap:10px;
+}
+.menu-toggle .hamburger-lines{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:5px;
+  width:18px;
+  height:20px;
+}
+.menu-toggle .hamburger-lines i{
+  display:block;
+  width:18px;
+  height:2px;
+  border-radius:3px;
+  background:var(--navy);
+}
+.menu-toggle .menu-label{
+  display:block;
+  color:var(--navy);
+  font:800 11px 'DM Sans';
+  letter-spacing:1px;
+}
+.tour-overlay{
+  background:rgba(7,20,38,.78);
+}
+body.tour-active #menu-toggle{
+  z-index:32;
+  position:relative;
+  background:#fff;
+  box-shadow:0 0 0 5px #fff,0 0 0 9px #1764c0,0 0 24px 12px #1764c066;
+  animation:menu-pulse 1.2s infinite;
+}
+.tour-tip,.tour-arrow{display:none!important}
+.explore-trigger span{display:none}
