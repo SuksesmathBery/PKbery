@@ -21,6 +21,7 @@
       window.location.replace("login.html?next=" + next);
       return;
     }
+    document.body.classList.add("auth-ready");
     document.body.style.visibility = "visible";
   });
 
