@@ -96,6 +96,7 @@ async function savePracticeProgress() {
   return "Progres latihan berhasil disimpan!";
 }
 
+
 async function finishExam(auto) {
   clearInterval(clock);
   $("#exam-dialog").close();
@@ -128,6 +129,16 @@ async function finishExam(auto) {
     }${auto ? " · Waktu habis" : ""}${
       progressStatus ? " · " + progressStatus : ""
     }`;
+
+  $("#result-review").innerHTML = activeList.map((q, i) =>
+    `<p><b>${i + 1}. ${escapeHtml(q.prompt)}</b><br>
+    Jawabanmu: ${answers[i] || "Kosong"} · Kunci: ${q.answer}<br>
+    ${escapeHtml(q.explanation || "Pembahasan belum tersedia.")}</p>`
+  ).join("");
+
+  $("#result-dialog").showModal();
+}
+
 
 let supabaseClient = null;
 
