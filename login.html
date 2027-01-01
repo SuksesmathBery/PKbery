@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Masuk ke PKbery untuk memulai latihan Pengetahuan Kuantitatif SNBT.">
+  <title>Masuk | PKbery</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="login-card">
+      <a class="login-brand" href="login.html">PKbery</a>
+      <p class="login-eyebrow">PENGETAHUAN KUANTITATIF SNBT</p>
+      <h1>Selamat datang!</h1>
+      <p class="login-description">Masuk ke akunmu untuk mulai belajar dan memantau perkembangan latihan di PKbery.</p>
+      <form id="login-form">
+        <label for="login-email">Email</label>
+        <input id="login-email" type="email" placeholder="nama@email.com" autocomplete="email" required>
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" placeholder="Masukkan password" autocomplete="current-password" required>
+        <button class="btn btn-primary login-submit" id="login-submit" type="submit">Masuk</button>
+      </form>
+      <button class="btn btn-outline login-signup" id="signup-submit" type="button">Buat akun baru</button>
+      <p id="login-message" class="login-message" role="status"></p>
+      <p class="login-footer">Welcome to the world of PK SNBT 2027.</p>
+    </section>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
