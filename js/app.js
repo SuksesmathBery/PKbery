@@ -34,9 +34,100 @@ $("#next-question").onclick=()=>{if(index<activeList.length-1){index++;drawExam(
 $("#flag-question").onclick=()=>{flags[index]=!flags[index];drawExam();};
 $("#start-sim").onclick=()=>{activeList=[...questions].sort(()=>Math.random()-.5).slice(0,Math.min(20,questions.length));startExam(activeList,30*60,"simulation");};
 $("#finish-exam").onclick=()=>{if(confirm("Akhiri simulasi sekarang?"))finishExam(false);};
-function finishExam(auto){clearInterval(clock);$("#exam-dialog").close();let correct=0;activeList.forEach((q,i)=>{if(answers[i]===q.answer)correct++;});$("#result-score").textContent=`${correct} / ${activeList.length}`;$("#result-detail").textContent=`Benar ${correct} · Salah ${answers.filter((a,i)=>a&&a!==activeList[i].answer).length} · Tidak dijawab ${answers.filter(a=>!a).length}${auto?" · Waktu habis":""}`;$("#result-review").innerHTML=activeList.map((q,i)=>`<p><b>${i+1}. ${escapeHtml(q.prompt)}</b><br>Jawabanmu: ${answers[i]||"Kosong"} · Kunci: ${q.answer}<br>${escapeHtml(q.explanation||"Pembahasan belum tersedia.")}</p>`).join("");$("#result-dialog").showModal();}
-$("#close-result").onclick=()=>$("#result-dialog").close();
-$("#auth-btn").onclick=()=>$("#auth-dialog").showModal();
+async function savePracticeProgress() {
+  if (!supabaseClient) {
+    return "Supabase belum terhubung.";
+  }
+
+  const { data: { user }, error: authError } =
+    await supabaseClient.auth.getUser();
+
+  if (authError) throw authError;
+
+  if (!user) {
+    return "Login untuk menyimpan progres latihan.";
+  }
+
+  const progressByTopic = {};
+
+  activeList.forEach((q, i) => {
+    if (!answers[i]) return;
+
+    if (!progressByTopic[q.topic]) {
+      progressByTopic[q.topic] = {
+        attempted: 0,
+        correct: 0
+      };
+    }
+
+    progressByTopic[q.topic].attempted++;
+
+    if (answers[i] === q.answer) {
+      progressByTopic[q.topic].correct++;
+    }
+  });
+
+  for (const [topic, progress] of Object.entries(progressByTopic)) {
+    const { data: oldData, error: readError } =
+      await supabaseClient
+        .from("user_progress")
+        .select("attempted, correct")
+        .eq("user_id", user.id)
+        .eq("topic", topic)
+        .maybeSingle();
+
+    if (readError) throw readError;
+
+    const { error: saveError } = await supabaseClient
+      .from("user_progress")
+      .upsert({
+        user_id: user.id,
+        topic,
+        attempted: (oldData?.attempted || 0) + progress.attempted,
+        correct: (oldData?.correct || 0) + progress.correct,
+        updated_at: new Date().toISOString()
+      }, {
+        onConflict: "user_id,topic"
+      });
+
+    if (saveError) throw saveError;
+  }
+
+  return "Progres latihan berhasil disimpan!";
+}
+
+async function finishExam(auto) {
+  clearInterval(clock);
+  $("#exam-dialog").close();
+
+  let correct = 0;
+
+  activeList.forEach((q, i) => {
+    if (answers[i] === q.answer) correct++;
+  });
+
+  let progressStatus = "";
+
+  if (mode === "practice") {
+    try {
+      progressStatus = await savePracticeProgress();
+    } catch (error) {
+      console.error("Gagal menyimpan progres:", error);
+      progressStatus = "Gagal menyimpan progres: " + error.message;
+    }
+  }
+
+  $("#result-score").textContent =
+    `${correct} / ${activeList.length}`;
+
+  $("#result-detail").textContent =
+    `Benar ${correct} · Salah ${
+      answers.filter((a, i) => a && a !== activeList[i].answer).length
+    } · Tidak dijawab ${
+      answers.filter(a => !a).length
+    }${auto ? " · Waktu habis" : ""}${
+      progressStatus ? " · " + progressStatus : ""
+    }`;
 
 let supabaseClient = null;
 
