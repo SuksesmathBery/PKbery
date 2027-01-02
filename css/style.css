@@ -725,3 +725,22 @@ body[data-page="home"] .home-hero{min-height:calc(100vh - 168px);min-height:calc
 
 /* Panel admin disembunyikan sampai status admin terverifikasi */
 .admin-section[hidden]{display:none!important}
+
+/* LATIHAN 1: format jawaban campuran */
+.available-practice-card{cursor:pointer;border-color:rgba(23,100,192,.35);transition:transform .2s,border-color .2s,box-shadow .2s}
+.available-practice-card:hover,.available-practice-card:focus-visible{transform:translateY(-3px);border-color:#1764c0;box-shadow:0 16px 34px rgba(23,100,192,.16);outline:none}
+.available-practice-card .locked-practice-lock{font-size:42px;color:#1764c0;background:#eaf2fc;font-weight:700}
+.available-practice-card .practice-start-label{font-size:10px;letter-spacing:1px;font-weight:800;color:#1764c0}
+.short-answer-label{font-size:12px;font-weight:700;color:#52647a}
+.short-answer-input{width:min(100%,360px);height:48px;border:1.5px solid #b9c9dc;border-radius:5px;padding:0 14px;font-size:16px}
+.short-answer-input:focus{outline:3px solid #1764c026;border-color:#1764c0}
+.truefalse-table{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:9px;background:#fff}
+.truefalse-table table{min-width:420px;width:100%;border-collapse:collapse}
+.truefalse-table th,.truefalse-table td{border:1px solid var(--line);padding:13px 12px;text-align:center}
+.truefalse-table th:first-child,.truefalse-table td:first-child{text-align:left;width:65%}
+.truefalse-table thead th{background:#f2f6fb;color:var(--navy)}
+.circle-choice{display:inline-grid;place-items:center;cursor:pointer;min-width:30px;min-height:30px}
+.circle-choice input{position:absolute;opacity:0;width:1px;height:1px}
+.circle-choice span{display:block;width:19px;height:19px;border:2px solid #91a2b7;border-radius:50%;background:#fff}
+.circle-choice input:checked+span{border:6px solid #1764c0}
+.circle-choice input:focus-visible+span{outline:3px solid #1764c044;outline-offset:3px}
