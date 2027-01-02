@@ -22,8 +22,23 @@
         <input id="login-password" type="password" placeholder="Masukkan password" autocomplete="current-password" required>
         <button class="btn btn-primary login-submit" id="login-submit" type="submit">Masuk</button>
       </form>
-      <button class="btn btn-outline login-signup" id="signup-submit" type="button">Buat akun baru</button>
+      <button class="login-signup-link" id="signup-open" type="button">Belum Punya Akun?</button>
       <p id="login-message" class="login-message" role="status"></p>
+      <dialog class="signup-dialog" id="signup-dialog" aria-labelledby="signup-title">
+        <form class="signup-form" id="signup-form">
+          <div class="dialog-head">
+            <h2 id="signup-title">Buat Akun</h2>
+            <button class="icon-btn" id="signup-close" type="button" aria-label="Tutup">&times;</button>
+          </div>
+          <p class="signup-description">Daftarkan email dan password untuk mulai menggunakan PKbery.</p>
+          <label for="signup-email">Email</label>
+          <input id="signup-email" type="email" placeholder="nama@email.com" autocomplete="email" required>
+          <label for="signup-password">Password</label>
+          <input id="signup-password" type="password" placeholder="Buat password" autocomplete="new-password" minlength="6" required>
+          <button class="btn btn-primary" id="signup-submit" type="submit">Buat Akun</button>
+          <p id="signup-message" class="login-message" role="status"></p>
+        </form>
+      </dialog>
       <p class="login-footer">Welcome to the world of PK SNBT 2027.</p>
     </section>
   </main>
