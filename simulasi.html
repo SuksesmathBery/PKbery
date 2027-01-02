@@ -47,6 +47,7 @@
       <a href="simulasi.html"><span>◷</span>Simulasi <small>PREMIUM</small></a>
       <a href="dashboard.html"><span>▥</span>Dashboard</a>
       <a href="riwayat.html"><span>↺</span>Riwayat Simulasi</a>
+      <a href="admin.html" id="admin-menu-link" hidden><span>⚙</span>Panel Bank Soal <small>ADMIN</small></a>
     </nav>
     <a class="side-menu-premium" href="premium.html">
       <span class="premium-label">PKBERY PREMIUM</span>
@@ -101,11 +102,6 @@
     </article>
   </div>
 </section>
-    <section class="section admin-section" id="admin" hidden><div class="section-heading"><div><span class="eyebrow">PENGELOLAAN KONTEN</span><h2>Panel bank soal</h2><p>Kelola soal di perangkat ini, lalu ekspor JSON untuk memperbarui bank soal di GitHub.</p></div><span class="admin-note">ADMIN / EDITOR</span></div>
-      <div class="admin-tools"><button class="btn btn-primary" id="add-question">＋ Tambah soal</button><button class="btn btn-outline" id="export-json">Ekspor JSON</button><label class="btn btn-outline file-btn">Impor JSON<input type="file" id="import-json" accept=".json,application/json"></label><button class="btn btn-quiet" id="reset-data">Pulihkan data awal</button></div>
-      <p class="notice">Catatan: panel awal ini menyimpan perubahan di browser yang sedang digunakan. Untuk menerbitkan perubahan bagi semua pengunjung, ekspor JSON lalu ganti <code>data/questions.json</code> di repository GitHub. Login akun dan sinkronisasi lintas perangkat perlu dikonfigurasi melalui Supabase (petunjuk ada di README).</p>
-      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Materi</th><th>Soal</th><th>Kesulitan</th><th>Aksi</th></tr></thead><tbody id="admin-list"></tbody></table></div>
-    </section>
     <section class="section" id="dashboard">
   <div class="section-heading">
     <div>
