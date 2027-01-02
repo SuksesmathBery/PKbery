@@ -484,3 +484,56 @@ body:not(.login-page) footer{background:rgba(255,255,255,.22);backdrop-filter:bl
 @keyframes prau-dog-run{0%{left:-8%;transform:translateY(0) scaleX(1)}12%{transform:translateY(-24px) scaleX(1)}18%{transform:translateY(0) scaleX(1)}45%{left:94%;transform:translateY(0) scaleX(1)}48%{left:94%;transform:translateY(0) scaleX(-1)}60%{transform:translateY(-22px) scaleX(-1)}66%{transform:translateY(0) scaleX(-1)}98%{left:-8%;transform:translateY(0) scaleX(-1)}100%{left:-8%;transform:translateY(0) scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.prau-cloud,.prau-tree,.mountain-dog{animation:none!important}}
 @media(max-width:760px){.mountain-scene svg{width:auto;min-width:100%;height:100%;min-height:100vh}.mountain-dog{bottom:7%}}
+
+
+/* KONTRAS TEKS DI ATAS LATAR PEGUNUNGAN */
+body:not(.login-page):not([data-page="home"]){color:#102b20}
+body:not(.login-page):not([data-page="home"]) main>.hero,
+body:not(.login-page):not([data-page="home"]) main>.section{
+  position:relative;
+  isolation:isolate;
+  background:rgba(255,255,255,.94);
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:16px;
+  box-shadow:0 12px 34px rgba(15,45,31,.12);
+  backdrop-filter:blur(12px);
+}
+body:not(.login-page):not([data-page="home"]) main>.hero{padding:34px 30px}
+body:not(.login-page):not([data-page="home"]) main>.section{margin-top:26px;margin-bottom:26px}
+body:not(.login-page):not([data-page="home"]) .section-heading h2,
+body:not(.login-page):not([data-page="home"]) h1,
+body:not(.login-page):not([data-page="home"]) h2,
+body:not(.login-page):not([data-page="home"]) h3{color:#102b20}
+body:not(.login-page):not([data-page="home"]) p,
+body:not(.login-page):not([data-page="home"]) .muted,
+body:not(.login-page):not([data-page="home"]) .section-heading p{color:#40564a}
+body:not(.login-page):not([data-page="home"]) .eyebrow{color:#075b3b}
+body:not(.login-page):not([data-page="home"]) .history-card,
+body:not(.login-page):not([data-page="home"]) .history-list,
+body:not(.login-page):not([data-page="home"]) .topic-card,
+body:not(.login-page):not([data-page="home"]) .table-wrap{
+  background:rgba(255,255,255,.98);
+  color:#142b22;
+}
+body:not(.login-page):not([data-page="home"]) .history-card span,
+body:not(.login-page):not([data-page="home"]) .history-item small{color:#40564a}
+body:not(.login-page):not([data-page="home"]) .history-card strong,
+body:not(.login-page):not([data-page="home"]) .history-item strong,
+body:not(.login-page):not([data-page="home"]) .topic-card b{color:#102b20}
+body:not(.login-page):not([data-page="home"]) .simulation-band{
+  background:rgba(244,250,246,.97);
+  border-color:#cbded0;
+}
+body:not(.login-page):not([data-page="home"]) footer{
+  background:rgba(255,255,255,.94);
+  color:#40564a;
+}
+body:not(.login-page):not([data-page="home"]) footer span:first-child{color:#102b20}
+body:not(.login-page):not([data-page="home"]) .topbar{
+  background:rgba(255,255,255,.97);
+}
+body:not(.login-page):not([data-page="home"]) .topbar nav a{color:#40564a}
+body:not(.login-page):not([data-page="home"]) .topbar nav a.active{color:#075b3b}
+@media(max-width:760px){
+  body:not(.login-page):not([data-page="home"]) main>.hero{padding:25px 18px}
+}
