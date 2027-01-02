@@ -4,14 +4,21 @@
   const passwordInput = document.getElementById("login-password");
   const message = document.getElementById("login-message");
   const submit = document.getElementById("login-submit");
-  const signup = document.getElementById("signup-submit");
+  const signupDialog = document.getElementById("signup-dialog");
+  const signupOpen = document.getElementById("signup-open");
+  const signupForm = document.getElementById("signup-form");
+  const signupEmail = document.getElementById("signup-email");
+  const signupPassword = document.getElementById("signup-password");
+  const signupMessage = document.getElementById("signup-message");
+  const signupSubmit = document.getElementById("signup-submit");
+  const signupClose = document.getElementById("signup-close");
 
   if (!window.APP_CONFIG?.SUPABASE_URL ||
       !window.APP_CONFIG?.SUPABASE_ANON_KEY ||
       !window.supabase) {
     message.textContent = "Konfigurasi layanan login belum tersedia.";
     submit.disabled = true;
-    signup.disabled = true;
+    signupOpen.disabled = true;
     return;
   }
 
@@ -46,16 +53,31 @@
     window.location.replace(nextPage);
   });
 
-  signup.addEventListener("click", async () => {
-    message.textContent = "Sedang membuat akun...";
-    signup.disabled = true;
+  signupOpen.addEventListener("click", () => {
+    signupMessage.textContent = "";
+    signupForm.reset();
+    signupDialog.showModal();
+    signupEmail.focus();
+  });
+
+  signupClose.addEventListener("click", () => signupDialog.close());
+
+  signupDialog.addEventListener("click", event => {
+    if (event.target === signupDialog) signupDialog.close();
+  });
+
+  signupForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    signupMessage.textContent = "Sedang membuat akun...";
+    signupSubmit.disabled = true;
     const { error } = await client.auth.signUp({
-      email: emailInput.value.trim(),
-      password: passwordInput.value
+      email: signupEmail.value.trim(),
+      password: signupPassword.value
     });
-    message.textContent = error
+    signupMessage.textContent = error
       ? error.message
       : "Akun berhasil didaftarkan. Periksa email untuk konfirmasi, lalu masuk.";
-    signup.disabled = false;
+    signupSubmit.disabled = false;
+    if (!error) signupForm.reset();
   });
 })();
