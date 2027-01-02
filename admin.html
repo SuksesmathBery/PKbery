@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Platform latihan Pengetahuan Kuantitatif SNBT.">
+  <title>Panel Bank Soal | PKbery</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="admin">
+  <div class="mountain-scene" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="prausky" x2="0" y2="1"><stop stop-color="#e97843"/><stop offset=".48" stop-color="#f5a45e"/><stop offset="1" stop-color="#ffd39a"/></linearGradient>
+        <linearGradient id="praufar" x2="0" y2="1"><stop stop-color="#739c83"/><stop offset="1" stop-color="#456e5c"/></linearGradient>
+        <linearGradient id="praunear" x2="0" y2="1"><stop stop-color="#4f8758"/><stop offset="1" stop-color="#24543d"/></linearGradient>
+      </defs>
+      <rect width="1440" height="900" fill="url(#prausky)"/>
+      <circle cx="1130" cy="145" r="105" fill="#ffb45f" opacity=".18"/><circle cx="1130" cy="145" r="66" fill="#ffe4a0" opacity=".92"/>
+      <g class="prau-cloud cloud-a" fill="#fff0df" opacity=".88"><ellipse cx="220" cy="390" rx="170" ry="35"/><ellipse cx="285" cy="370" rx="95" ry="42"/><ellipse cx="145" cy="370" rx="80" ry="30"/></g>
+      <g class="prau-cloud cloud-b" fill="#ffe5d0" opacity=".82"><ellipse cx="950" cy="425" rx="210" ry="42"/><ellipse cx="1030" cy="400" rx="110" ry="42"/><ellipse cx="850" cy="402" rx="100" ry="35"/></g>
+      <path d="M0 560 Q180 430 340 520 Q500 360 690 500 Q850 380 1030 505 Q1210 390 1440 510 L1440 900 0 900Z" fill="url(#praufar)"/>
+      <path d="M0 640 Q170 510 350 610 Q520 455 720 615 Q900 475 1080 600 Q1260 470 1440 610 L1440 900 0 900Z" fill="#5f9566"/>
+      <g class="prau-cloud cloud-c" fill="#fff0dc" opacity=".9"><ellipse cx="350" cy="620" rx="230" ry="48"/><ellipse cx="480" cy="600" rx="120" ry="42"/><ellipse cx="180" cy="605" rx="120" ry="38"/></g>
+      <path d="M0 720 Q180 640 360 700 Q570 610 760 700 Q980 620 1160 700 Q1320 640 1440 690 L1440 900 0 900Z" fill="url(#praunear)"/>
+      <g class="prau-tree tree-one" fill="#244d38"><path d="M115 790V650l-48 65h30l-43 55h122l-43-55h30l-48-65Z"/><path d="M1280 820V650l-55 75h35l-48 62h136l-48-62h35l-55-75Z"/></g>
+      <g class="prau-tree tree-two" fill="#315f43"><path d="M220 835V710l-38 52h24l-34 43h96l-34-43h24l-38-52Z"/><path d="M1190 850V720l-42 55h26l-36 48h104l-36-48h26l-42-55Z"/></g>
+      <path d="M0 850 Q260 810 500 850 T1000 850 T1440 835 V900H0Z" fill="#376b49"/>
+    </svg>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">PK</span><span>PK<span class="brand-light">bery</span><small>LATIHAN PENGETAHUAN KUANTITATIF</small></span></a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="side-menu"><span class="hamburger-lines"><i></i><i></i><i></i></span><b class="menu-label">MENU</b></button>
+    <div class="account"><span id="user-label">Memuat akun...</span><button class="btn btn-outline" id="auth-btn">Keluar</button></div>
+  </header>
+  <div class="menu-overlay" id="menu-overlay"></div>
+  <aside class="side-menu" id="side-menu" aria-hidden="true">
+    <div class="side-menu-head">
+      <div><span class="eyebrow">NAVIGASI PKBERY</span><h2>Menu utama</h2></div>
+      <button class="menu-close" id="menu-close" type="button" aria-label="Tutup menu">×</button>
+    </div>
+    <nav class="side-menu-links" aria-label="Navigasi utama">
+      <a href="index.html"><span>⌂</span>Beranda</a>
+      <a href="latihan.html"><span>∑</span>Latihan Materi <small>FREE</small></a>
+      <a href="simulasi.html"><span>◷</span>Simulasi <small>PREMIUM</small></a>
+      <a href="dashboard.html"><span>▥</span>Dashboard</a>
+      <a href="riwayat.html"><span>↺</span>Riwayat Simulasi</a>
+    </nav>
+    <a class="side-menu-premium" href="premium.html">
+      <span class="premium-label">PKBERY PREMIUM</span>
+      <p>Akses latihan dan fitur Premium akan hadir di sini.</p>
+      <span class="premium-coming">SEGERA HADIR →</span>
+    </a>
+    <p class="side-menu-foot">Belajar dengan terarah.</p>
+  </aside>
+<main>
+<section class="section admin-section" id="admin">
+<div class="section-heading"><div><span class="eyebrow">PENGELOLAAN KONTEN</span><h2>Panel Bank Soal</h2><p>Kelola, perbarui, dan siapkan soal Pengetahuan Kuantitatif PKbery.</p></div><span class="admin-note">ADMIN / EDITOR</span></div>
+<div class="admin-tools"><button class="btn btn-primary" id="add-question">＋ Tambah soal</button><button class="btn btn-outline" id="export-json">Ekspor JSON</button><label class="btn btn-outline file-btn">Impor JSON<input type="file" id="import-json" accept=".json,application/json"></label><button class="btn btn-quiet" id="reset-data">Pulihkan data awal</button></div>
+<p class="notice">Perubahan yang dibuat di sini tersimpan di browser ini. Agar tampil untuk seluruh pengguna, ekspor JSON lalu perbarui berkas <code>data/questions.json</code> di repository GitHub. Sinkronisasi server belum aktif.</p>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Materi</th><th>Soal</th><th>Kesulitan</th><th>Aksi</th></tr></thead><tbody id="admin-list"></tbody></table></div>
+</section></main>
+  <footer class="site-footer"><span>PKBERY</span><a class="site-footer-whatsapp" href="https://chat.whatsapp.com/DRuDChlef2Z0FYi88YOuAd?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer" aria-label="Klik untuk bergabung dengan grup diskusi WhatsApp PKbery" title="Klik untuk bergabung dengan grup diskusi"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15" fill="#25D366"/><path fill="#fff" d="M23.45 8.55A10.45 10.45 0 0 0 6.99 21.16L5.5 26.6l5.57-1.46a10.44 10.44 0 0 0 12.38-16.59ZM16 24.3a8.3 8.3 0 0 1-4.23-1.16l-.3-.18-3.3.87.88-3.22-.2-.33A8.3 8.3 0 1 1 16 24.3Zm4.56-6.22c-.25-.13-1.48-.73-1.71-.81-.23-.08-.4-.13-.57.13-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.39-1.73-.15-.25-.02-.39.11-.52.11-.11.25-.3.38-.45.13-.15.17-.33.25-.45.08-.13.04-.38-.02-.52-.06-.13-.57-1.37-.78-1.88-.2-.49-.41-.42-.57-.43h-.49c-.17 0-.45.06-.68.32-.23.25-.89.87-.89 2.12s.91 2.46 1.04 2.63c.13.17 1.79 2.73 4.34 3.83.61.26 1.08.42 1.45.54.61.19 1.16.16 1.6.1.49-.07 1.48-.61 1.69-1.2.21-.59.21-1.1.15-1.2-.06-.11-.23-.17-.49-.3Z"/></svg></a><span>@learnmathwithwr</span></footer>
+  <dialog id="question-dialog"><form method="dialog" id="question-form"><div class="dialog-head"><h3 id="dialog-title">Tambah soal</h3><button class="icon-btn" value="cancel" aria-label="Tutup">×</button></div>
+    <input type="hidden" id="q-id"><label>Materi<select id="q-topic"><option>Bilangan</option><option>Aljabar</option><option>Perbandingan</option><option>Aritmetika Sosial</option><option>Geometri</option><option>Statistika dan Peluang</option><option>Fungsi</option><option>Lainnya</option></select></label>
+    <label>Tingkat kesulitan<select id="q-level"><option>Dasar</option><option>Menengah</option><option>HOTS</option></select></label>
+    <label>Pertanyaan<textarea id="q-prompt" rows="4" required></textarea></label>
+     <label>Gambar soal (opsional)<input id="q-image" type="text" placeholder="https://..."><small class="muted">Masukkan URL gambar. Gambar yang sudah diunggah ke folder website juga bisa memakai lokasi seperti assets/questions/gambar1.png.</small></label>
+    <div class="option-fields"><label>A. <input id="q-a" required></label><label>B. <input id="q-b" required></label><label>C. <input id="q-c" required></label><label>D. <input id="q-d" required></label><label>E. <input id="q-e" required></label></div>
+    <label>Kunci jawaban<select id="q-answer"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label>
+    <label>Pembahasan<textarea id="q-explanation" rows="4"></textarea></label>
+    <div class="dialog-actions"><button class="btn btn-outline" value="cancel">Batal</button><button class="btn btn-primary" id="save-question" value="default">Simpan soal</button></div>
+  </form></dialog>
+
+<script src="js/config.js"></script>
+<script src="js/auth-gate.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/navigation.js"></script>
+</body></html>
