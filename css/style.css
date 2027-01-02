@@ -247,3 +247,14 @@ body.auth-ready{visibility:visible}
 .login-whatsapp svg{display:block;width:30px;height:30px}
 .login-whatsapp:hover{transform:translateY(-2px);box-shadow:0 5px 14px #25d36640}
 .login-whatsapp:focus-visible{outline:3px solid #1764c0;outline-offset:3px}
+
+/* TOMBOL LIHAT / SEMBUNYIKAN PASSWORD */
+.password-field{position:relative;width:100%}
+.password-field input{padding-right:48px!important}
+.password-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:6px;background:transparent;color:#718096;cursor:pointer}
+.password-toggle:hover{background:#f1f5f9;color:var(--navy)}
+.password-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.password-toggle .eye-open{display:none}
+.password-toggle.is-visible .eye-closed{display:none}
+.password-toggle.is-visible .eye-open{display:block}
+.password-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
