@@ -237,3 +237,7 @@ body.auth-ready{visibility:visible}
 .signup-form input{padding:13px}
 .signup-form .btn{width:100%;margin-top:8px}
 .signup-form .login-message{margin:2px 0 0}
+
+/* LOGIN: teks judul responsif agar tidak terpotong */
+.login-eyebrow{max-width:100%;line-height:1.6;overflow-wrap:normal}
+.login-card h1{max-width:100%;font-size:clamp(22px,5.2vw,29px);line-height:1.28;letter-spacing:-.7px;overflow-wrap:break-word;text-wrap:balance}
