@@ -67,7 +67,7 @@
     if (event.submitter?.id !== "save-question") return;
     event.preventDefault();
     const image = $("#q-image").value.trim();
-    if (image && !/^(https?:\\/\\/|\\.\\.\\/|\\.\\/|assets\\/)/i.test(image)) {
+    if (image && !/^(https?:\/\/|\.\.\/|\.\/|assets\/)/i.test(image)) {
       alert("Alamat gambar harus berupa URL http(s) atau lokasi file relatif di folder website.");
       return;
     }
