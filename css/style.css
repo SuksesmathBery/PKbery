@@ -272,3 +272,7 @@ body.auth-ready{visibility:visible}
 .home-whatsapp-wrap .home-whatsapp{flex:0 0 42px;margin:0}
 .home-whatsapp-wrap span{color:var(--muted);font-size:12px;line-height:1.5}
 @media(max-width:420px){.home-whatsapp-wrap{gap:7px}.home-whatsapp-wrap span{font-size:11px}}
+
+
+/* FONT LOGO UTAMA PKbery */
+.home-branding h1{font-family:'Times New Roman',Times,serif;letter-spacing:-2px}
