@@ -21,7 +21,7 @@ $("#export-json").onclick=()=>download("questions.json",JSON.stringify(questions
 $("#import-json").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data)||data.some(q=>!q.id||!q.prompt||!Array.isArray(q.options)||q.options.length!==5||!["A","B","C","D","E"].includes(q.answer)))throw Error("Format soal tidak valid");if(confirm("Ganti seluruh bank soal dengan "+data.length+" soal dari file?")){questions=data;persist();}}catch(err){alert("Gagal mengimpor: "+err.message);}e.target.value="";};
 $("#reset-data").onclick=()=>{if(confirm("Pulihkan bank soal awal? Perubahan lokal akan hilang.")){questions=[...initialQuestions];persist();}};
 function download(name,data,type){const a=document.createElement("a"),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
-function openPractice(list){if(!list.length){alert("Belum ada soal untuk materi ini.");return;}startExam(list,Math.max(300,list.length*90),"practice");}
+function openPractice(list){if(!list.length){alert("Belum ada soal untuk materi ini.");return;}startExam(list,20*60,"practice");}
 
 function startExam(list,duration,kind){activeList=[...list];if(!list.length){alert("Bank soal masih kosong.");return;}mode=kind;answers=Array(list.length).fill(null);flags=Array(list.length).fill(false);index=0;seconds=duration;$("#exam-dialog").showModal();drawExam();clearInterval(clock);clock=setInterval(()=>{seconds--;$("#timer").textContent=formatTime(seconds);if(seconds<=0)finishExam(true);},1000);}
 function formatTime(s){return Math.floor(Math.max(0,s)/60).toString().padStart(2,"0")+":"+Math.max(0,s%60).toString().padStart(2,"0");}
