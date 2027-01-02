@@ -138,7 +138,7 @@
     "topic": "Aljabar",
     "level": "Menengah",
     "type": "text",
-    "prompt": "Tentukan nilai dari √(2025 − x), jika 5 − x = (3/5) × 25!",
+    "prompt": "Tentukan nilai dari √2025 − x, jika 5 − x = (3/5) × 25!",
     "answer": null,
     "explanation": ""
   },
