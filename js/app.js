@@ -113,7 +113,7 @@ function updateExamWarning(){
     warning=document.createElement("div");
     warning.id="exam-warning";
     warning.className="exam-warning";
-    $("#number-grid").insertAdjacentElement("afterend",warning);
+    $("#number-grid").insertAdjacentElement("beforebegin",warning);
   }
   warning.textContent="PERINGATAN: "+examWarnings+"/3";
   warning.setAttribute("aria-live","assertive");
