@@ -6,6 +6,15 @@
   const tour = document.getElementById("tour-overlay");
   const explore = document.getElementById("explore-trigger");
 
+  const adminLink = document.getElementById("admin-menu-link");
+  if (adminLink && window.APP_CONFIG && window.supabase) {
+    const client = window.supabase.createClient(APP_CONFIG.SUPABASE_URL, APP_CONFIG.SUPABASE_ANON_KEY);
+    client.auth.getUser().then(({data, error}) => {
+      const meta = data?.user?.app_metadata || {};
+      if (!error && (meta.role === "admin" || meta.is_admin === true)) adminLink.hidden = false;
+    }).catch(() => {});
+  }
+
   if (!toggle || !close || !overlay || !menu) return;
 
   function setMenu(open) {
