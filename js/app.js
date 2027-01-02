@@ -607,8 +607,8 @@ if (!rankedTopics.length) {
   }
 }
 
-$("#refresh-dashboard").addEventListener("click", loadDashboard);
-$("#weakness-analysis").addEventListener("click", e => {
+$("#refresh-dashboard")?.addEventListener("click", loadDashboard);
+$("#weakness-analysis")?.addEventListener("click", e => {
   const button = e.target.closest("[data-recommend-topic]");
 
   if (!button) return;
@@ -622,7 +622,7 @@ $("#weakness-analysis").addEventListener("click", e => {
   openPractice(recommendedQuestions);
 });
 
-$("#refresh-history").addEventListener("click", loadSimulationHistory);
+$("#refresh-history")?.addEventListener("click", loadSimulationHistory);
 
 let supabaseClient = null;
 
@@ -646,14 +646,16 @@ if (
 }
 
 function setUser(user) {
-  $("#user-label").textContent = user?.email || "Belum masuk";
-  $("#auth-btn").textContent = "Keluar";
+  const userLabel = $("#user-label");
+  const authButton = $("#auth-btn");
+  if (userLabel) userLabel.textContent = user?.email || "Belum masuk";
+  if (authButton) authButton.textContent = "Keluar";
 
   loadSimulationHistory();
   loadDashboard();
 }
 
-$("#sign-in").onclick = async e => {
+$("#sign-in") && ($("#sign-in").onclick = async e => {
   e.preventDefault();
   if (!supabaseClient) {
     $("#auth-message").textContent = "Supabase belum dikonfigurasi.";
@@ -668,7 +670,7 @@ $("#sign-in").onclick = async e => {
   $("#auth-message").textContent = error?.message || "Berhasil masuk.";
 };
 
-$("#sign-up").onclick = async e => {
+$("#sign-up") && ($("#sign-up").onclick = async e => {
   e.preventDefault();
   if (!supabaseClient) {
     $("#auth-message").textContent = "Supabase belum dikonfigurasi.";
@@ -684,7 +686,7 @@ $("#sign-up").onclick = async e => {
     error?.message || "Periksa email untuk konfirmasi akun.";
 };
 
-$("#auth-btn").addEventListener("click", async () => {
+$("#auth-btn")?.addEventListener("click", async () => {
   if (supabaseClient) {
     const { error } = await supabaseClient.auth.signOut();
     if (error) {
@@ -699,7 +701,7 @@ load().then(render);
 // Simulation draws from the currently loaded question bank.
 activeList=[...questions];
 
-$("#close-result").addEventListener("click", () => {
+$("#close-result")?.addEventListener("click", () => {
   $("#result-dialog").close();
   window.location.hash = "#beranda";
 });
