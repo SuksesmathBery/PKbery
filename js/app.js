@@ -668,7 +668,7 @@ $("#sign-in") && ($("#sign-in").onclick = async e => {
   });
 
   $("#auth-message").textContent = error?.message || "Berhasil masuk.";
-};
+});
 
 $("#sign-up") && ($("#sign-up").onclick = async e => {
   e.preventDefault();
@@ -684,7 +684,7 @@ $("#sign-up") && ($("#sign-up").onclick = async e => {
 
   $("#auth-message").textContent =
     error?.message || "Periksa email untuk konfirmasi akun.";
-};
+});
 
 $("#auth-btn")?.addEventListener("click", async () => {
   if (supabaseClient) {
