@@ -10,9 +10,41 @@ const initialQuestions=[
 let questions=[...initialQuestions],answers=[],flags=[],index=0,seconds=1800,clock=null,mode="simulation";
 const topics=["Bilangan","Aljabar","Perbandingan","Aritmetika Sosial","Geometri","Statistika dan Peluang","Fungsi","Lainnya"];
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-async function load(){try{const x=JSON.parse(localStorage.getItem("pkbery_questions"));if(Array.isArray(x)){questions=x;return;}}catch{}try{const r=await fetch("./data/questions.json");if(r.ok){const x=await r.json();if(Array.isArray(x))questions=x;}}catch{}}
+async function load(){
+  try{
+    const r=await fetch("./data/questions.json?version=latihan1-2027");
+    if(r.ok){
+      const x=await r.json();
+      if(Array.isArray(x)){
+        questions=x;
+        localStorage.setItem("pkbery_questions_version","latihan1-v1");
+        render();
+        return;
+      }
+    }
+  }catch(error){console.error("Gagal memuat bank soal:",error);}
+  try{
+    const x=JSON.parse(localStorage.getItem("pkbery_questions"));
+    if(Array.isArray(x))questions=x;
+  }catch{}
+}
 function persist(){localStorage.setItem("pkbery_questions",JSON.stringify(questions));render();}
-function render(){$("#topic-grid").innerHTML=[1,2,3].map(n=>`<article class="locked-practice-card" aria-label="Latihan ${n}, masih terkunci"><span class="locked-practice-free">FREE</span><div class="locked-practice-lock" aria-hidden="true"><svg viewBox="0 0 64 64" role="img"><rect x="13" y="27" width="38" height="29" rx="6"></rect><path d="M21 27v-8a11 11 0 0 1 22 0v8"></path><circle cx="32" cy="40" r="3"></circle><path d="M32 43v5"></path></svg></div><h3>Latihan ${n}</h3><p>Segera hadir</p></article>`).join("");$("#admin-list").innerHTML=questions.map(q=>`<tr><td>${escapeHtml(q.id)}</td><td>${escapeHtml(q.topic)}</td><td>${escapeHtml(q.prompt.slice(0,70))}${q.prompt.length>70?"…":""}</td><td>${escapeHtml(q.level)}</td><td><button class="btn btn-outline" data-edit="${q.id}">Edit</button><button class="btn btn-quiet" data-delete="${q.id}">Hapus</button></td></tr>`).join("");}
+function render(){
+  const cards=$("#topic-grid");
+  if(cards)cards.innerHTML=[1,2,3].map(n=>n===1
+    ? '<article class="locked-practice-card available-practice-card" data-practice="1" tabindex="0" role="button" aria-label="Mulai Latihan 1"><span class="locked-practice-free">FREE</span><div class="locked-practice-lock" aria-hidden="true">①</div><h3>Latihan 1</h3><p>10 soal · 20 menit</p><span class="practice-start-label">MULAI LATIHAN →</span></article>'
+    : `<article class="locked-practice-card" aria-label="Latihan ${n}, masih terkunci"><span class="locked-practice-free">FREE</span><div class="locked-practice-lock" aria-hidden="true">🔒</div><h3>Latihan ${n}</h3><p>Segera hadir</p></article>`).join("");
+  const adminList=$("#admin-list");
+  if(adminList)adminList.innerHTML=questions.map(q=>`<tr><td>${escapeHtml(q.id)}</td><td>${escapeHtml(q.topic)}</td><td>${escapeHtml(q.prompt.slice(0,70))}${q.prompt.length>70?"…":""}</td><td>${escapeHtml(q.level)}</td><td><button class="btn btn-outline" data-edit="${q.id}">Edit</button><button class="btn btn-quiet" data-delete="${q.id}">Hapus</button></td></tr>`).join("");
+}
+if($("#topic-grid")){
+  $("#topic-grid").addEventListener("click",e=>{
+    if(e.target.closest("[data-practice='1']"))openPractice(questions.filter(q=>q.set==="latihan1"));
+  });
+  $("#topic-grid").addEventListener("keydown",e=>{
+    if((e.key==="Enter"||e.key===" ")&&e.target.closest("[data-practice='1']")){e.preventDefault();openPractice(questions.filter(q=>q.set==="latihan1"));}
+  });
+}
 function openQuestion(q){$("#question-dialog").showModal();$("#dialog-title").textContent=q?"Edit soal":"Tambah soal";$("#q-id").value=q?.id||"";$("#q-topic").value=q?.topic||"Bilangan";$("#q-level").value=q?.level||"Dasar";$("#q-prompt").value=q?.prompt||"";["a","b","c","d","e"].forEach((k,i)=>$("#q-"+k).value=q?.options?.[i]||"");$("#q-answer").value=q?.answer||"A";$("#q-explanation").value=q?.explanation||"";$("#q-image").value=q?.image||"";}
 $("#add-question").onclick=()=>openQuestion();
 $("#question-form").addEventListener("submit",e=>{if(e.submitter?.id!=="save-question")return;e.preventDefault();const id=$("#q-id").value||"pk"+Date.now();const image=$("#q-image").value.trim();if(image&&!/^(https:\/\/|http:\/\/|\.\.\/|\.\/|assets\/)/i.test(image)){alert("Alamat gambar harus berupa URL http(s) atau lokasi file relatif di folder website.");return;}const q={id,topic:$("#q-topic").value,level:$("#q-level").value,prompt:$("#q-prompt").value.trim(),image,options:["a","b","c","d","e"].map(k=>$("#q-"+k).value.trim()),answer:$("#q-answer").value,explanation:$("#q-explanation").value.trim()};if(!q.prompt||q.options.some(x=>!x)){alert("Pertanyaan dan semua opsi harus diisi.");return;}const i=questions.findIndex(x=>x.id===id);if(i>=0)questions[i]=q;else questions.push(q);persist();$("#question-dialog").close();});
