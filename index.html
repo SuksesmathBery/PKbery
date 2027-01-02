@@ -9,6 +9,32 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body data-page="home">
+  <div class="beach-scene" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="beach-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9ed9f4"/><stop offset="1" stop-color="#e4f5f8"/></linearGradient>
+        <linearGradient id="beach-sea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55b9d5"/><stop offset="1" stop-color="#1685b4"/></linearGradient>
+        <linearGradient id="beach-sand" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7dfad"/><stop offset="1" stop-color="#eecb91"/></linearGradient>
+      </defs>
+      <rect width="1440" height="900" fill="url(#beach-sky)"/>
+      <circle cx="1170" cy="170" r="66" fill="#ffe5a2" opacity=".92"/>
+      <g class="beach-cloud cloud-one" fill="#fff" opacity=".92"><ellipse cx="250" cy="190" rx="76" ry="28"/><circle cx="210" cy="174" r="34"/><circle cx="255" cy="155" r="46"/><circle cx="300" cy="178" r="34"/></g>
+      <g class="beach-cloud cloud-two" fill="#fff" opacity=".82"><ellipse cx="930" cy="275" rx="94" ry="27"/><circle cx="880" cy="255" r="34"/><circle cx="930" cy="235" r="48"/><circle cx="980" cy="260" r="34"/></g>
+      <g class="beach-cloud cloud-three" fill="#fff" opacity=".75"><ellipse cx="1300" cy="350" rx="66" ry="22"/><circle cx="1265" cy="338" r="27"/><circle cx="1302" cy="320" r="36"/><circle cx="1340" cy="340" r="26"/></g>
+      <g class="beach-birds" fill="none" stroke="#426e83" stroke-width="4" stroke-linecap="round"><path d="M0 18q14-15 28 0q14-15 28 0"/><path d="M75 48q11-12 22 0q11-12 22 0"/><path d="M150 10q10-11 20 0q10-11 20 0"/></g>
+      <path d="M0 485 Q180 455 360 485 T720 485 T1080 485 T1440 485 V900 H0Z" fill="url(#beach-sea)"/>
+      <g class="beach-wave" fill="none" stroke="#d8f5f4" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M-100 555q70-20 140 0t140 0t140 0t140 0t140 0t140 0t140 0t140 0t140 0t140 0t140 0t140 0"/><path d="M-80 635q65-18 130 0t130 0t130 0t130 0t130 0t130 0t130 0t130 0t130 0t130 0t130 0"/><path d="M-120 715q75-17 150 0t150 0t150 0t150 0t150 0t150 0t150 0t150 0t150 0t150 0"/></g>
+      <path d="M0 760 Q220 720 440 760 T880 760 T1320 760 T1760 760 V900 H0Z" fill="url(#beach-sand)"/>
+      <g class="beach-umbrella" transform="translate(1110 650)">
+        <path d="M0 0V205" stroke="#8c6848" stroke-width="9" stroke-linecap="round"/>
+        <path d="M-150 0Q-130-125 0-142Q130-125 150 0Q80-28 0 0Q-80-28-150 0Z" fill="#fff5e5"/>
+        <path d="M-150 0Q-130-125 0-142L0 0Q-80-28-150 0Z" fill="#ef8f83"/>
+        <path d="M0-142Q130-125 150 0Q80-28 0 0Z" fill="#f4c96e"/>
+        <path d="M-150 0Q0-42 150 0" fill="none" stroke="#fff" stroke-width="5" opacity=".75"/>
+      </g>
+      <g fill="#d5b477" opacity=".65"><circle cx="180" cy="825" r="3"/><circle cx="250" cy="865" r="2"/><circle cx="880" cy="845" r="3"/><circle cx="1330" cy="820" r="2"/></g>
+    </svg>
+  </div>
   <header class="topbar">
     <a class="brand" href="index.html"><span class="brand-mark">PK</span><span>PK<span class="brand-light">bery</span><small>LATIHAN PENGETAHUAN KUANTITATIF</small></span></a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="side-menu"><span class="hamburger-lines"><i></i><i></i><i></i></span><b class="menu-label">MENU</b></button>
