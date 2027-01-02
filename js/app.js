@@ -10,6 +10,34 @@ const initialQuestions=[
 let questions=[...initialQuestions],answers=[],flags=[],index=0,seconds=1800,clock=null,mode="simulation";
 const topics=["Bilangan","Aljabar","Perbandingan","Aritmetika Sosial","Geometri","Statistika dan Peluang","Fungsi","Lainnya"];
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+// Format pecahan secara vertikal menggunakan MathJax di seluruh tampilan soal.
+function mathHTML(value){
+  let s=escapeHtml(value);
+  s=s.replace(/\(([^()]+)\)\s*\/\s*\(([^()]+)\)/g,
+    (_,a,b)=>'\\(\\frac{'+a.trim()+'}{'+b.trim()+'}\\)');
+  s=s.replace(/\((\d+)\s*\/\s*(\d+)\)/g,
+    (_,a,b)=>'\\(\\frac{'+a+'}{'+b+'}\\)');
+  return s;
+}
+let mathJaxReady=null;
+function loadMathJax(){
+  if(window.MathJax?.typesetPromise) return Promise.resolve();
+  if(mathJaxReady) return mathJaxReady;
+  window.MathJax={tex:{inlineMath:[['\\(','\\)']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};
+  mathJaxReady=new Promise((resolve,reject)=>{
+    const script=document.createElement("script");
+    script.src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js";
+    script.async=true;
+    script.onload=resolve;
+    script.onerror=()=>reject(new Error("MathJax gagal dimuat"));
+    document.head.appendChild(script);
+  });
+  return mathJaxReady;
+}
+function typesetMath(element){
+  loadMathJax().then(()=>window.MathJax.typesetPromise([element])).catch(error=>console.error(error));
+}
 async function load(){
   try{
     const r=await fetch("./data/questions.json?version=latihan1-2027");
@@ -65,7 +93,7 @@ function drawExam(){
  $("#timer").textContent=formatTime(seconds);
  $("#exam-topic").textContent=q.topic;
  $("#exam-level").textContent=q.type==="text"?"ISIAN SINGKAT":q.type==="truefalse"?"BENAR / SALAH":"PILIHAN GANDA";
- $("#exam-prompt").textContent=q.prompt;
+ $("#exam-prompt").innerHTML=mathHTML(q.prompt);
  let imageBox=$("#exam-question-image");
  if(!imageBox){imageBox=document.createElement("img");imageBox.id="exam-question-image";imageBox.className="exam-question-image";imageBox.alt="Gambar pendukung soal";$("#exam-prompt").insertAdjacentElement("afterend",imageBox);}
  if(q.image){imageBox.src=q.image;imageBox.hidden=false;imageBox.onerror=()=>{imageBox.hidden=true;};}else{imageBox.removeAttribute("src");imageBox.hidden=true;}
@@ -74,10 +102,12 @@ function drawExam(){
    box.innerHTML=`<label class="short-answer-label" for="short-answer">Jawaban</label><input id="short-answer" class="short-answer-input" type="text" autocomplete="off" placeholder="Ketik jawabanmu di sini" value="${escapeHtml(answers[index]||"")}">`;
  }else if(q.type==="truefalse"){
    const selected=Array.isArray(answers[index])?answers[index]:[];
-   box.innerHTML=`<div class="truefalse-table"><table><thead><tr><th>Pernyataan</th><th>BENAR</th><th>SALAH</th></tr></thead><tbody>${q.statements.map((s,i)=>`<tr><td>${i+1}. ${escapeHtml(s)}</td><td><label class="circle-choice"><input type="radio" name="tf-${index}-${i}" value="B" ${selected[i]==="B"?"checked":""}><span></span></label></td><td><label class="circle-choice"><input type="radio" name="tf-${index}-${i}" value="S" ${selected[i]==="S"?"checked":""}><span></span></label></td></tr>`).join("")}</tbody></table></div>`;
+   box.innerHTML=`<div class="truefalse-table"><table><thead><tr><th>Pernyataan</th><th>BENAR</th><th>SALAH</th></tr></thead><tbody>${q.statements.map((s,i)=>`<tr><td>${i+1}. ${mathHTML(s)}</td><td><label class="circle-choice"><input type="radio" name="tf-${index}-${i}" value="B" ${selected[i]==="B"?"checked":""}><span></span></label></td><td><label class="circle-choice"><input type="radio" name="tf-${index}-${i}" value="S" ${selected[i]==="S"?"checked":""}><span></span></label></td></tr>`).join("")}</tbody></table></div>`;
  }else{
-   box.innerHTML=(q.options||[]).map((o,i)=>`<button class="exam-option ${answers[index]===String.fromCharCode(65+i)?"selected":""}" data-answer="${String.fromCharCode(65+i)}"><strong>${String.fromCharCode(65+i)}.</strong>${escapeHtml(o)}</button>`).join("");
+   box.innerHTML=(q.options||[]).map((o,i)=>`<button class="exam-option ${answers[index]===String.fromCharCode(65+i)?"selected":""}" data-answer="${String.fromCharCode(65+i)}"><strong>${String.fromCharCode(65+i)}.</strong>${mathHTML(o)}</button>`).join("");
  }
+ typesetMath($("#exam-options"));
+ typesetMath($("#exam-prompt"));
  $("#number-grid").innerHTML=activeList.map((q,i)=>`<button class="number-btn ${answers[i]!==null&&answers[i]!==undefined&&answers[i]!==""?"answered":""} ${flags[i]?"flagged":""} ${i===index?"current":""}" data-index="${i}">${i+1}</button>`).join("");
  $("#flag-question").textContent=flags[index]?"★ Ditandai":"☆ Tandai ragu";
  $("#prev-question").disabled=index===0;
@@ -255,12 +285,13 @@ async function finishExam(auto) {
     `Terkirim ${answers.filter(hasAnswer).length} · Kunci jawaban belum tersedia untuk penilaian otomatis${auto ? " · Waktu habis" : ""}${saveStatus ? " · " + saveStatus : ""}`;
 
   $("#result-review").innerHTML = activeList.map((q, i) =>
-    `<p><b>${i + 1}. ${escapeHtml(q.prompt)}</b><br>
+    `<p><b>${i + 1}. ${mathHTML(q.prompt)}</b><br>
     Jawabanmu: ${Array.isArray(answers[i])?answers[i].map((v,j)=>v?`${j+1}. ${v==="B"?"Benar":"Salah"}`:"").filter(Boolean).join(" · "):(answers[i] || "Kosong")}<br>
-    ${escapeHtml(q.explanation || "Pembahasan belum tersedia.")}</p>`
+    ${mathHTML(q.explanation || "Pembahasan belum tersedia.")}</p>`
   ).join("");
 
   $("#result-dialog").showModal();
+  typesetMath($("#result-review"));
 }
 
 
