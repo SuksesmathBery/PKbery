@@ -376,3 +376,65 @@ body.auth-ready{visibility:visible}
   }
   .login-submit,.login-signup-link,.login-whatsapp,.password-toggle{transition:none}
 }
+
+
+/* TRANSISI MASUK SETELAH LOGIN BERHASIL */
+@keyframes pkbery-page-enter{
+  0%{opacity:0;transform:translate3d(0,18px,0) scale(.975)}
+  65%{opacity:1;transform:translate3d(0,-2px,0) scale(1.008)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+body.auth-ready .topbar{
+  animation:pkbery-page-enter .62s cubic-bezier(.2,.75,.25,1) both;
+}
+body.auth-ready main > section,
+body.auth-ready footer{
+  opacity:0;
+  animation:pkbery-page-enter .72s cubic-bezier(.2,.75,.25,1) both;
+}
+body.auth-ready main > section:nth-of-type(1){animation-delay:.08s}
+body.auth-ready main > section:nth-of-type(2){animation-delay:.17s}
+body.auth-ready main > section:nth-of-type(3){animation-delay:.26s}
+body.auth-ready main > section:nth-of-type(4){animation-delay:.35s}
+body.auth-ready main > section:nth-of-type(5){animation-delay:.44s}
+body.auth-ready main > section:nth-of-type(6){animation-delay:.53s}
+body.auth-ready footer{animation-delay:.48s}
+body.auth-ready .hero-copy > *,
+body.auth-ready .hero-panel > *,
+body.auth-ready .section-heading > *,
+body.auth-ready .history-card,
+body.auth-ready .topic-card,
+body.auth-ready .simulation-band > *{
+  animation:pkbery-page-enter .58s cubic-bezier(.2,.75,.25,1) both;
+}
+body.auth-ready .hero-copy > *:nth-child(1),
+body.auth-ready .hero-panel > *:nth-child(1),
+body.auth-ready .section-heading > *:nth-child(1){animation-delay:.18s}
+body.auth-ready .hero-copy > *:nth-child(2),
+body.auth-ready .hero-panel > *:nth-child(2){animation-delay:.25s}
+body.auth-ready .hero-copy > *:nth-child(3),
+body.auth-ready .hero-panel > *:nth-child(3){animation-delay:.32s}
+body.auth-ready .hero-copy > *:nth-child(4),
+body.auth-ready .hero-panel > *:nth-child(4){animation-delay:.39s}
+body.auth-ready .topic-card:nth-child(1),
+body.auth-ready .history-card:nth-child(1){animation-delay:.2s}
+body.auth-ready .topic-card:nth-child(2),
+body.auth-ready .history-card:nth-child(2){animation-delay:.27s}
+body.auth-ready .topic-card:nth-child(3),
+body.auth-ready .history-card:nth-child(3){animation-delay:.34s}
+body.auth-ready .topic-card:nth-child(n+4){animation-delay:.4s}
+@media(prefers-reduced-motion:reduce){
+  body.auth-ready .topbar,
+  body.auth-ready main > section,
+  body.auth-ready footer,
+  body.auth-ready .hero-copy > *,
+  body.auth-ready .hero-panel > *,
+  body.auth-ready .section-heading > *,
+  body.auth-ready .history-card,
+  body.auth-ready .topic-card,
+  body.auth-ready .simulation-band > *{
+    animation:none!important;
+    opacity:1!important;
+    transform:none!important;
+  }
+}
