@@ -744,3 +744,15 @@ body[data-page="home"] .home-hero{min-height:calc(100vh - 168px);min-height:calc
 .circle-choice span{display:block;width:19px;height:19px;border:2px solid #91a2b7;border-radius:50%;background:#fff}
 .circle-choice input:checked+span{border:6px solid #1764c0}
 .circle-choice input:focus-visible+span{outline:3px solid #1764c044;outline-offset:3px}
+
+
+/* STATUS PREMIUM ACCESS UNTUK LATIHAN 2 DAN 3 */
+.premium-practice-card{cursor:not-allowed;opacity:.94}
+.premium-practice-card .premium-access-label{background:#fff0d9;color:#96520b;letter-spacing:.8px}
+.premium-practice-card .locked-practice-lock{background:rgba(150,82,11,.10);color:#96520b}
+.premium-practice-card h3{color:#173326}
+
+/* PENGINGAT INTEGRITAS UJIAN DI BAWAH NAVIGASI NOMOR */
+.exam-warning{margin-top:12px;padding:10px 11px;border:1px solid #f2c879;border-radius:7px;background:#fff7e6;color:#8a520c;font-size:11px;font-weight:800;line-height:1.5;text-align:center;letter-spacing:.25px}
+.exam-warning-danger{border-color:#e8a19a;background:#fff0ee;color:#a52f25}
+@media(max-width:760px){.exam-warning{margin:10px 0 4px;font-size:10px}}
