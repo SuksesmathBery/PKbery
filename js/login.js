@@ -13,6 +13,19 @@
   const signupSubmit = document.getElementById("signup-submit");
   const signupClose = document.getElementById("signup-close");
 
+
+  document.querySelectorAll(".password-toggle").forEach(toggle => {
+    toggle.addEventListener("click", () => {
+      const target = document.getElementById(toggle.dataset.passwordTarget);
+      if (!target) return;
+      const showPassword = target.type === "password";
+      target.type = showPassword ? "text" : "password";
+      toggle.classList.toggle("is-visible", showPassword);
+      toggle.setAttribute("aria-pressed", String(showPassword));
+      toggle.setAttribute("aria-label", showPassword ? "Sembunyikan password" : "Tampilkan password");
+    });
+  });
+
   if (!window.APP_CONFIG?.SUPABASE_URL ||
       !window.APP_CONFIG?.SUPABASE_ANON_KEY ||
       !window.supabase) {
