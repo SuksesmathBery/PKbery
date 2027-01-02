@@ -627,3 +627,13 @@ body:not(.login-page) .simulation-band{
 body:not(.login-page) .premium-hero{
   background:rgba(255,255,255,.78)!important;
 }
+
+
+/* KARTU LATIHAN FREE — STATUS TERKUNCI */
+.locked-practice-card{position:relative;display:flex;min-height:250px;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px 18px;border:1px solid rgba(255,255,255,.8);border-radius:18px;background:rgba(255,255,255,.78);box-shadow:0 12px 30px rgba(40,55,43,.10);text-align:center;color:#173326;}
+.locked-practice-free{position:absolute;top:16px;left:16px;padding:5px 11px;border-radius:999px;background:#e8f4eb;color:#17633f;font-size:10px;font-weight:800;letter-spacing:1.1px;}
+.locked-practice-lock{display:grid;width:78px;height:78px;place-items:center;border-radius:50%;background:rgba(23,99,63,.09);}
+.locked-practice-lock svg{width:48px;height:48px;fill:none;stroke:#17633f;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;}
+.locked-practice-card h3{margin:0;color:#173326;font-size:20px;}
+.locked-practice-card p{margin:0;color:#52685a;font-size:12px;}
+@media(max-width:640px){.locked-practice-card{min-height:210px}}
