@@ -9,6 +9,28 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body data-page="simulasi">
+  <div class="mountain-scene" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="prausky" x2="0" y2="1"><stop stop-color="#9ed5e8"/><stop offset=".58" stop-color="#e5f1e9"/><stop offset="1" stop-color="#f3f5e9"/></linearGradient>
+        <linearGradient id="praufar" x2="0" y2="1"><stop stop-color="#739c83"/><stop offset="1" stop-color="#456e5c"/></linearGradient>
+        <linearGradient id="praunear" x2="0" y2="1"><stop stop-color="#4f8758"/><stop offset="1" stop-color="#24543d"/></linearGradient>
+      </defs>
+      <rect width="1440" height="900" fill="url(#prausky)"/>
+      <circle cx="1130" cy="145" r="58" fill="#fff2c6" opacity=".72"/>
+      <g class="prau-cloud cloud-a" fill="#fff" opacity=".82"><ellipse cx="220" cy="390" rx="170" ry="35"/><ellipse cx="285" cy="370" rx="95" ry="42"/><ellipse cx="145" cy="370" rx="80" ry="30"/></g>
+      <g class="prau-cloud cloud-b" fill="#fff" opacity=".72"><ellipse cx="950" cy="425" rx="210" ry="42"/><ellipse cx="1030" cy="400" rx="110" ry="42"/><ellipse cx="850" cy="402" rx="100" ry="35"/></g>
+      <path d="M0 560 Q180 430 340 520 Q500 360 690 500 Q850 380 1030 505 Q1210 390 1440 510 L1440 900 0 900Z" fill="url(#praufar)"/>
+      <path d="M0 640 Q170 510 350 610 Q520 455 720 615 Q900 475 1080 600 Q1260 470 1440 610 L1440 900 0 900Z" fill="#5f9566"/>
+      <g class="prau-cloud cloud-c" fill="#f7fbf7" opacity=".86"><ellipse cx="350" cy="620" rx="230" ry="48"/><ellipse cx="480" cy="600" rx="120" ry="42"/><ellipse cx="180" cy="605" rx="120" ry="38"/></g>
+      <path d="M0 720 Q180 640 360 700 Q570 610 760 700 Q980 620 1160 700 Q1320 640 1440 690 L1440 900 0 900Z" fill="url(#praunear)"/>
+      <g class="prau-tree tree-one" fill="#244d38"><path d="M115 790V650l-48 65h30l-43 55h122l-43-55h30l-48-65Z"/><path d="M1280 820V650l-55 75h35l-48 62h136l-48-62h35l-55-75Z"/></g>
+      <g class="prau-tree tree-two" fill="#315f43"><path d="M220 835V710l-38 52h24l-34 43h96l-34-43h24l-38-52Z"/><path d="M1190 850V720l-42 55h26l-36 48h104l-36-48h26l-42-55Z"/></g>
+      <path d="M0 850 Q260 810 500 850 T1000 850 T1440 835 V900H0Z" fill="#376b49"/>
+    </svg>
+    <span class="mountain-dog">🐕</span>
+  </div>
+
   <header class="topbar">
     <a class="brand" href="index.html"><span class="brand-mark">PK</span><span>PK<span class="brand-light">bery</span><small>LATIHAN PENGETAHUAN KUANTITATIF</small></span></a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="side-menu"><span class="hamburger-lines"><i></i><i></i><i></i></span><b class="menu-label">MENU</b></button>
