@@ -537,3 +537,74 @@ body:not(.login-page):not([data-page="home"]) .topbar nav a.active{color:#075b3b
 @media(max-width:760px){
   body:not(.login-page):not([data-page="home"]) main>.hero{padding:25px 18px}
 }
+
+
+/* SENJA DI PEGUNUNGAN — LANGIT ORANYE DAN CAHAYA MATAHARI */
+.mountain-scene{background:#e97843}
+.mountain-scene svg{filter:saturate(1.08)}
+.prau-cloud{filter:drop-shadow(0 5px 12px rgba(154,75,42,.12))}
+@keyframes prau-cloud-drift{from{translate:-45px 0}to{translate:85px 8px}}
+/* Kontras menyeluruh untuk teks di atas latar senja */
+body:not(.login-page){color:#173326}
+body:not(.login-page) .topbar{background:rgba(255,255,255,.97);color:#173326}
+body:not(.login-page) .topbar a,
+body:not(.login-page) .topbar nav a,
+body:not(.login-page) #user-label{color:#173326}
+body:not(.login-page) .side-menu{background:#fff}
+body:not(.login-page) .side-menu,
+body:not(.login-page) .side-menu p,
+body:not(.login-page) .side-menu a{color:#183528}
+body:not(.login-page) main>.hero,
+body:not(.login-page) main>.section{
+  background:rgba(255,255,255,.95);
+  border:1px solid rgba(255,255,255,.94);
+  border-radius:16px;
+  box-shadow:0 14px 38px rgba(65,39,22,.14);
+  backdrop-filter:blur(13px);
+}
+body:not(.login-page) main>.hero{padding:clamp(22px,4vw,36px)}
+body:not(.login-page) main>.section{padding:clamp(18px,3vw,28px)}
+body:not(.login-page) h1,
+body:not(.login-page) h2,
+body:not(.login-page) h3,
+body:not(.login-page) .hero-copy h1,
+body:not(.login-page) .section-heading h2{color:#173326}
+body:not(.login-page) p,
+body:not(.login-page) .muted,
+body:not(.login-page) .hero-copy p,
+body:not(.login-page) .section-heading p{color:#405448}
+body:not(.login-page) .eyebrow{color:#075c3b}
+body:not(.login-page) .hero-copy h1 em{color:#17633f}
+body:not(.login-page) .hero-panel,
+body:not(.login-page) .history-card,
+body:not(.login-page) .topic-card,
+body:not(.login-page) .table-wrap,
+body:not(.login-page) .history-list,
+body:not(.login-page) .premium-hero{
+  background:rgba(255,255,255,.98);
+  color:#173326;
+  border-color:#d7e4d9;
+}
+body:not(.login-page) .hero-panel *,
+body:not(.login-page) .history-card *,
+body:not(.login-page) .topic-card *,
+body:not(.login-page) .premium-hero *{color:inherit}
+body:not(.login-page) .hero-panel p,
+body:not(.login-page) .history-card span,
+body:not(.login-page) .topic-card p,
+body:not(.login-page) .premium-hero p{color:#405448}
+body:not(.login-page) .simulation-band{
+  background:rgba(255,255,255,.97);
+  border:1px solid #d7e4d9;
+  color:#173326;
+}
+body:not(.login-page) .simulation-band h2{color:#173326}
+body:not(.login-page) .simulation-band p{color:#405448}
+body:not(.login-page) footer{background:rgba(255,255,255,.96);color:#405448}
+body:not(.login-page) footer *{color:inherit}
+body:not(.login-page) a.text-link{color:#075c3b}
+body[data-page="home"] .home-branding h1{color:#173326;text-shadow:0 2px 16px rgba(255,255,255,.65)}
+body[data-page="home"] .home-tagline{color:#294b39}
+body[data-page="home"] .home-whatsapp-wrap span{color:#294b39}
+body[data-page="home"] .explore-trigger{background:#145b3c;color:#fff}
+@media(prefers-reduced-motion:reduce){.prau-cloud,.prau-tree{animation:none!important}}
