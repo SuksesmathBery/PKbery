@@ -689,3 +689,17 @@ body[data-page="home"] .explore-trigger:hover{
   background:#b45309!important;
   transform:translateY(-2px);
 }
+
+
+/* Keep the PKbery footer attached to the bottom of the page layout */
+body:not(.login-page){min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body:not(.login-page) main{flex:1 0 auto;width:100%}
+body:not(.login-page) .site-footer{
+  flex:0 0 auto;width:100%;margin-top:auto;position:relative;z-index:2;
+  background:rgba(255,255,255,.96)!important;
+  border-top:1px solid rgba(220,228,235,.95);backdrop-filter:blur(10px)
+}
+body[data-page="home"] .home-hero{min-height:calc(100vh - 168px);min-height:calc(100dvh - 168px)}
+@media(max-width:760px){
+ body[data-page="home"] .home-hero{min-height:calc(100vh - 157px);min-height:calc(100dvh - 157px)}
+}
