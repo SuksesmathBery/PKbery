@@ -15,20 +15,20 @@ function escapeHtml(s){return String(s).replace(/[&<>\"']/g,c=>({"&":"&amp;","<"
 function mathHTML(value){
   let s=escapeHtml(value);
   s=s.replace(/√\s*\(([^()]*)\)/g,
-    (_,radicand)=>'\\\\(\\\\sqrt{'+radicand.trim()+'}\\\\)');
+    (_,radicand)=>'\\(\\sqrt{'+radicand.trim()+'}\\)');
   s=s.replace(/√\s*(\d+(?:\.\d+)?)/g,
-    (_,radicand)=>'\\\\(\\\\sqrt{'+radicand+'}\\\\)');
+    (_,radicand)=>'\\(\\sqrt{'+radicand+'}\\)');
   s=s.replace(/\(([^()]+)\)\s*\/\s*\(([^()]+)\)/g,
-    (_,a,b)=>'\\\\(\\\\frac{'+a.trim()+'}{'+b.trim()+'}\\\\)');
+    (_,a,b)=>'\\(\\frac{'+a.trim()+'}{'+b.trim()+'}\\)');
   s=s.replace(/\((\d+)\s*\/\s*(\d+)\)/g,
-    (_,a,b)=>'\\\\(\\\\frac{'+a+'}{'+b+'}\\\\)');
+    (_,a,b)=>'\\(\\frac{'+a+'}{'+b+'}\\)');
   return s;
 }
 let mathJaxReady=null;
 function loadMathJax(){
   if(window.MathJax?.typesetPromise) return Promise.resolve();
   if(mathJaxReady) return mathJaxReady;
-  window.MathJax={tex:{inlineMath:[['\\\\(','\\\\)']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};
+  window.MathJax={tex:{inlineMath:[['\\(','\\)']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};
   mathJaxReady=new Promise((resolve,reject)=>{
     const script=document.createElement("script");
     script.src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js";
@@ -79,7 +79,7 @@ if($("#topic-grid")){
 }
 function openQuestion(q){$("#question-dialog").showModal();$("#dialog-title").textContent=q?"Edit soal":"Tambah soal";$("#q-id").value=q?.id||"";$("#q-topic").value=q?.topic||"Bilangan";$("#q-level").value=q?.level||"Dasar";$("#q-prompt").value=q?.prompt||"";["a","b","c","d","e"].forEach((k,i)=>$("#q-"+k).value=q?.options?.[i]||"");$("#q-answer").value=q?.answer||"A";$("#q-explanation").value=q?.explanation||"";$("#q-image").value=q?.image||"";}
 $("#add-question")?.addEventListener("click",()=>openQuestion());
-$("#question-form")?.addEventListener("submit",e=>{if(e.submitter?.id!=="save-question")return;e.preventDefault();const id=$("#q-id").value||"pk"+Date.now();const image=$("#q-image").value.trim();if(image&&!/^(https:\\/\\/|http:\\/\\/|\\.\\.\\/|\\.\\/|assets\\/)/i.test(image)){alert("Alamat gambar harus berupa URL http(s) atau lokasi file relatif di folder website.");return;}const q={id,topic:$("#q-topic").value,level:$("#q-level").value,prompt:$("#q-prompt").value.trim(),image,options:["a","b","c","d","e"].map(k=>$("#q-"+k).value.trim()),answer:$("#q-answer").value,explanation:$("#q-explanation").value.trim()};if(!q.prompt||q.options.some(x=>!x)){alert("Pertanyaan dan semua opsi harus diisi.");return;}const i=questions.findIndex(x=>x.id===id);if(i>=0)questions[i]=q;else questions.push(q);persist();$("#question-dialog").close();});
+$("#question-form")?.addEventListener("submit",e=>{if(e.submitter?.id!=="save-question")return;e.preventDefault();const id=$("#q-id").value||"pk"+Date.now();const image=$("#q-image").value.trim();if(image&&!/^(https:\/\/|http:\/\/|\.\.\/|\.\/|assets\/)/i.test(image)){alert("Alamat gambar harus berupa URL http(s) atau lokasi file relatif di folder website.");return;}const q={id,topic:$("#q-topic").value,level:$("#q-level").value,prompt:$("#q-prompt").value.trim(),image,options:["a","b","c","d","e"].map(k=>$("#q-"+k).value.trim()),answer:$("#q-answer").value,explanation:$("#q-explanation").value.trim()};if(!q.prompt||q.options.some(x=>!x)){alert("Pertanyaan dan semua opsi harus diisi.");return;}const i=questions.findIndex(x=>x.id===id);if(i>=0)questions[i]=q;else questions.push(q);persist();$("#question-dialog").close();});
 $("#admin-list")?.addEventListener("click",e=>{const edit=e.target.dataset.edit,del=e.target.dataset.delete;if(edit){openQuestion(questions.find(q=>q.id===edit));}if(del&&confirm("Hapus soal ini?")){questions=questions.filter(q=>q.id!==del);persist();}});
 $("#export-json")?.addEventListener("click",()=>download("questions.json",JSON.stringify(questions,null,2),"application/json"));
 $("#import-json")?.addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data)||data.some(q=>!q.id||!q.prompt||!Array.isArray(q.options)||q.options.length!==5||!["A","B","C","D","E"].includes(q.answer)))throw Error("Format soal tidak valid");if(confirm("Ganti seluruh bank soal dengan "+data.length+" soal dari file?")){questions=data;persist();}}catch(err){alert("Gagal mengimpor: "+err.message);}e.target.value="";});
