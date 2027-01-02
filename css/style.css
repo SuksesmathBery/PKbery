@@ -608,3 +608,22 @@ body[data-page="home"] .home-tagline{color:#294b39}
 body[data-page="home"] .home-whatsapp-wrap span{color:#294b39}
 body[data-page="home"] .explore-trigger{background:#145b3c;color:#fff}
 @media(prefers-reduced-motion:reduce){.prau-cloud,.prau-tree{animation:none!important}}
+
+
+/* KURANGI PANEL PUTIH AGAR PEMANDANGAN SENJA TETAP TERLIHAT */
+body:not(.login-page) main>.hero,
+body:not(.login-page) main>.section{
+  background:rgba(255,255,255,.68)!important;
+  border-color:rgba(255,255,255,.62)!important;
+  backdrop-filter:blur(7px)!important;
+  box-shadow:0 12px 32px rgba(54,35,22,.10);
+}
+body:not(.login-page) main>.simulation-band,
+body:not(.login-page) .simulation-band{
+  background:rgba(255,255,255,.72)!important;
+  border-color:rgba(255,255,255,.65)!important;
+  backdrop-filter:blur(7px);
+}
+body:not(.login-page) .premium-hero{
+  background:rgba(255,255,255,.78)!important;
+}
