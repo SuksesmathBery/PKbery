@@ -32,7 +32,33 @@ $("#number-grid").onclick=e=>{const n=e.target.closest("[data-index]");if(n){ind
 $("#prev-question").onclick=()=>{if(index>0){index--;drawExam();}};
 $("#next-question").onclick=()=>{if(index<activeList.length-1){index++;drawExam();}else{const unanswered=answers.filter(x=>!x).length;if(confirm(`Masih ada ${unanswered} soal belum dijawab. Kembali ke nomor yang belum dijawab?`)){const n=answers.findIndex(x=>!x);if(n>=0){index=n;drawExam();}}else finishExam(false);}};
 $("#flag-question").onclick=()=>{flags[index]=!flags[index];drawExam();};
-$("#start-sim").onclick=()=>{activeList=[...questions].sort(()=>Math.random()-.5).slice(0,Math.min(20,questions.length));startExam(activeList,30*60,"simulation");};
+$("#start-sim").onclick=async()=>{
+  if(!supabaseClient){
+    alert("Silakan masuk ke akun PKbery terlebih dahulu.");
+    window.location.href="login.html?next=simulasi.html";
+    return;
+  }
+
+  const {data:{user},error}=await supabaseClient.auth.getUser();
+
+  if(error||!user){
+    alert("Sesi login tidak ditemukan. Silakan masuk kembali.");
+    window.location.href="login.html?next=simulasi.html";
+    return;
+  }
+
+  const appMetadata=user.app_metadata||{};
+  const isPremium=appMetadata.plan==="premium"||appMetadata.is_premium===true;
+
+  if(!isPremium){
+    alert("Simulasi merupakan fitur khusus PKbery Premium. Silakan lihat halaman Premium untuk informasi akses.");
+    window.location.href="premium.html";
+    return;
+  }
+
+  activeList=[...questions].sort(()=>Math.random()-.5).slice(0,Math.min(20,questions.length));
+  startExam(activeList,30*60,"simulation");
+};
 $("#finish-exam").onclick=()=>{if(confirm("Akhiri simulasi sekarang?"))finishExam(false);};
 async function savePracticeProgress() {
   if (!supabaseClient) {
