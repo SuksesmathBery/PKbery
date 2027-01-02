@@ -241,3 +241,9 @@ body.auth-ready{visibility:visible}
 /* LOGIN: teks judul responsif agar tidak terpotong */
 .login-eyebrow{max-width:100%;line-height:1.6;overflow-wrap:normal}
 .login-card h1{max-width:100%;font-size:clamp(22px,5.2vw,29px);line-height:1.28;letter-spacing:-.7px;overflow-wrap:break-word;text-wrap:balance}
+
+/* TAUTAN KOMUNITAS WHATSAPP DI HALAMAN LOGIN */
+.login-whatsapp{display:flex;width:42px;height:42px;align-items:center;justify-content:center;margin:16px auto 0;border-radius:50%;transition:transform .2s ease,box-shadow .2s ease}
+.login-whatsapp svg{display:block;width:30px;height:30px}
+.login-whatsapp:hover{transform:translateY(-2px);box-shadow:0 5px 14px #25d36640}
+.login-whatsapp:focus-visible{outline:3px solid #1764c0;outline-offset:3px}
