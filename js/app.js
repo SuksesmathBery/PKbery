@@ -89,14 +89,21 @@ function openPractice(list){if(!list.length){alert("Belum ada soal untuk materi 
 
 let examWarnings=0,examActive=false;
 const EXAM_VIOLATION_KEY="pkbery_exam_disqualified_v1";
+const EXAM_WARNING_KEY="pkbery_exam_warning_count_v1";
+const EXAM_ACTIVE_KEY="pkbery_exam_active_v1";
 function showPendingExamViolation(){
   try{
     const record=localStorage.getItem(EXAM_VIOLATION_KEY);
     if(!record)return;
     localStorage.removeItem(EXAM_VIOLATION_KEY);
-    const detail=JSON.parse(record);
-    alert("ANDA TERKENA 3 KALI PERINGATAN\\n\\nSesi ujian sebelumnya dihentikan karena terdeteksi tiga kali meninggalkan layar ujian atau berpindah tab. Jawaban pada sesi tersebut tidak dihitung sebagai hasil ujian.\\n\\nMohon kerjakan dengan jujur dan tetap berada di halaman ujian. Dengan begitu, skor PKbery dapat mencerminkan kemampuanmu secara maksimal. Terima kasih telah menjaga integritas ujian.");
+    JSON.parse(record);
+    alert("ANDA TERKENA 3 KALI PERINGATAN\n\nSesi ujian sebelumnya dihentikan karena terdeteksi tiga kali meninggalkan layar ujian atau berpindah tab. Jawaban pada sesi tersebut tidak dihitung sebagai hasil ujian.\n\nMohon kerjakan dengan jujur dan tetap berada di halaman ujian. Dengan begitu, skor PKbery dapat mencerminkan kemampuanmu secara maksimal. Terima kasih telah menjaga integritas ujian.");
+    return;
   }catch(error){console.error("Gagal membaca status pelanggaran ujian:",error);}
+  if(localStorage.getItem(EXAM_ACTIVE_KEY)==="1"){
+    const count=Number(localStorage.getItem(EXAM_WARNING_KEY)||0);
+    alert("SESI UJIAN SEBELUMNYA TERPUTUS\n\nSistem mendeteksi halaman ujian pernah ditinggalkan atau dimuat ulang. Peringatan yang tercatat: "+count+"/3. Jika melanjutkan ujian, jumlah peringatan akan tetap diperhitungkan.\n\nTetaplah di halaman ujian dan kerjakan dengan jujur agar skor PKbery mencerminkan kemampuanmu.");
+  }
 }
 function updateExamWarning(){
   const nav=$("#number-grid")?.parentElement;
@@ -117,13 +124,16 @@ function disqualifyExam(){
   examActive=false;
   clearInterval(clock);
   localStorage.setItem(EXAM_VIOLATION_KEY,JSON.stringify({at:new Date().toISOString(),warnings:examWarnings}));
+  localStorage.removeItem(EXAM_ACTIVE_KEY);
+  localStorage.removeItem(EXAM_WARNING_KEY);
   const dialog=$("#exam-dialog");
   if(dialog?.open)dialog.close();
-  alert("UJIAN DIHENTIKAN\\n\\nKamu telah menerima 3 kali peringatan karena meninggalkan layar ujian atau berpindah tab. Sesi ini dinyatakan tidak sah. Saat membuka PKbery kembali, kamu akan menerima pemberitahuan mengenai penghentian ujian.");
+  alert("UJIAN DIHENTIKAN\n\nKamu telah menerima 3 kali peringatan karena meninggalkan layar ujian atau berpindah tab. Sesi ini dinyatakan tidak sah. Saat membuka PKbery kembali, kamu akan menerima pemberitahuan mengenai penghentian ujian.");
 }
 function recordExamWarning(reason){
   if(!examActive)return;
   examWarnings=Math.min(3,examWarnings+1);
+  localStorage.setItem(EXAM_WARNING_KEY,String(examWarnings));
   updateExamWarning();
   if(examWarnings>=3){disqualifyExam();return;}
   const warning=$("#exam-warning");
@@ -133,9 +143,15 @@ function startExam(list,duration,kind){
   activeList=[...list];
   if(!list.length){alert("Bank soal masih kosong.");return;}
   mode=kind;answers=Array(list.length).fill(null);flags=Array(list.length).fill(false);
-  index=0;seconds=duration;examWarnings=0;examActive=true;
+  index=0;seconds=duration;
+  const previousExamWasInterrupted=localStorage.getItem(EXAM_ACTIVE_KEY)==="1";
+  examWarnings=previousExamWasInterrupted?Math.min(3,Number(localStorage.getItem(EXAM_WARNING_KEY)||0)+1):0;
+  examActive=true;
   localStorage.removeItem(EXAM_VIOLATION_KEY);
+  localStorage.setItem(EXAM_ACTIVE_KEY,"1");
+  localStorage.setItem(EXAM_WARNING_KEY,String(examWarnings));
   updateExamWarning();
+  if(examWarnings>=3){disqualifyExam();return;}
   $("#exam-dialog").showModal();drawExam();
   clearInterval(clock);
   clock=setInterval(()=>{seconds--;$("#timer").textContent=formatTime(seconds);if(seconds<=0)finishExam(true);},1000);
@@ -328,6 +344,8 @@ async function saveSimulationResult(correct) {
 
 async function finishExam(auto) {
   examActive=false;
+  localStorage.removeItem(EXAM_ACTIVE_KEY);
+  localStorage.removeItem(EXAM_WARNING_KEY);
   clearInterval(clock);
   $("#exam-dialog").close();
 
