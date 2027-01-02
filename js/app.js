@@ -112,7 +112,7 @@ function drawExam(){
  }
  typesetMath($("#exam-options"));
  typesetMath($("#exam-prompt"));
- $("#number-grid").innerHTML=activeList.map((q,i)=>`<button class="number-btn ${answers[i]!==null&&answers[i]!==undefined&&answers[i]!==\"\"?"answered":""} ${flags[i]?"flagged":""} ${i===index?"current":""}" data-index="${i}">${i+1}</button>`).join("");
+ $("#number-grid").innerHTML=activeList.map((q,i)=>`<button class="number-btn ${answers[i]!==null&&answers[i]!==undefined&&answers[i]!==""?"answered":""} ${flags[i]?"flagged":""} ${i===index?"current":""}" data-index="${i}">${i+1}</button>`).join("");
  $("#flag-question").textContent=flags[index]?"★ Ditandai":"☆ Tandai ragu";
  $("#prev-question").disabled=index===0;
  $("#next-question").textContent=index===activeList.length-1?"Tinjau akhir":"Selanjutnya →";
