@@ -223,3 +223,17 @@ body.auth-ready{visibility:visible}
 
 /* FIX: tagline halaman utama menjadi dua baris yang konsisten */
 .home-tagline span{display:block;white-space:nowrap}
+
+/* FORM PENDAFTARAN TERPISAH */
+.login-signup-link{display:block;width:max-content;margin:13px auto 0;padding:2px 4px;border:0;background:transparent;color:#929eac;font:500 12px 'DM Sans',sans-serif;cursor:pointer}
+.login-signup-link:hover{color:var(--blue)}
+.login-signup-link:disabled{opacity:.5;cursor:not-allowed}
+.signup-dialog{width:min(410px,calc(100% - 28px));border:1px solid var(--line);border-radius:16px;padding:0;box-shadow:0 24px 75px #10233d35}
+.signup-dialog::backdrop{background:#10233d99;backdrop-filter:blur(3px)}
+.signup-form{display:grid;gap:10px;padding:clamp(23px,5vw,34px)}
+.signup-form .dialog-head{margin-bottom:2px}
+.signup-form .dialog-head h2{margin:0;font:800 25px Manrope,sans-serif;color:var(--navy)}
+.signup-description{margin:0 0 8px;color:var(--muted);font-size:12px;line-height:1.7}
+.signup-form input{padding:13px}
+.signup-form .btn{width:100%;margin-top:8px}
+.signup-form .login-message{margin:2px 0 0}
