@@ -58,8 +58,33 @@ function openPractice(list){if(!list.length){alert("Belum ada soal untuk materi 
 function startExam(list,duration,kind){activeList=[...list];if(!list.length){alert("Bank soal masih kosong.");return;}mode=kind;answers=Array(list.length).fill(null);flags=Array(list.length).fill(false);index=0;seconds=duration;$("#exam-dialog").showModal();drawExam();clearInterval(clock);clock=setInterval(()=>{seconds--;$("#timer").textContent=formatTime(seconds);if(seconds<=0)finishExam(true);},1000);}
 function formatTime(s){return Math.floor(Math.max(0,s)/60).toString().padStart(2,"0")+":"+Math.max(0,s%60).toString().padStart(2,"0");}
 let activeList=[];
-function drawExam(){const q=activeList[index];$("#exam-progress").textContent=`Soal ${index+1} dari ${activeList.length}`;$("#timer").textContent=formatTime(seconds);$("#exam-topic").textContent=q.topic;$("#exam-level").textContent=q.level;$("#exam-prompt").textContent=q.prompt;let imageBox=$("#exam-question-image");if(!imageBox){imageBox=document.createElement("img");imageBox.id="exam-question-image";imageBox.className="exam-question-image";imageBox.alt="Gambar pendukung soal";$("#exam-prompt").insertAdjacentElement("afterend",imageBox);}if(q.image){imageBox.src=q.image;imageBox.hidden=false;imageBox.onerror=()=>{imageBox.hidden=true;};}else{imageBox.removeAttribute("src");imageBox.hidden=true;}$("#exam-options").innerHTML=q.options.map((o,i)=>`<button class="exam-option ${answers[index]===String.fromCharCode(65+i)?"selected":""}" data-answer="${String.fromCharCode(65+i)}"><strong>${String.fromCharCode(65+i)}.</strong>${escapeHtml(o)}</button>`).join("");$("#number-grid").innerHTML=activeList.map((_,i)=>`<button class="number-btn ${answers[i]?"answered":""} ${flags[i]?"flagged":""} ${i===index?"current":""}" data-index="${i}">${i+1}</button>`).join("");$("#flag-question").textContent=flags[index]?"★ Ditandai":"☆ Tandai ragu";$("#prev-question").disabled=index===0;$("#next-question").textContent=index===activeList.length-1?"Tinjau akhir":"Selanjutnya →";}
+function drawExam(){
+ const q=activeList[index];
+ $("#exam-progress").textContent=`Soal ${index+1} dari ${activeList.length}`;
+ $("#timer").textContent=formatTime(seconds);
+ $("#exam-topic").textContent=q.topic;
+ $("#exam-level").textContent=q.type==="text"?"ISIAN SINGKAT":q.type==="truefalse"?"BENAR / SALAH":"PILIHAN GANDA";
+ $("#exam-prompt").textContent=q.prompt;
+ let imageBox=$("#exam-question-image");
+ if(!imageBox){imageBox=document.createElement("img");imageBox.id="exam-question-image";imageBox.className="exam-question-image";imageBox.alt="Gambar pendukung soal";$("#exam-prompt").insertAdjacentElement("afterend",imageBox);}
+ if(q.image){imageBox.src=q.image;imageBox.hidden=false;imageBox.onerror=()=>{imageBox.hidden=true;};}else{imageBox.removeAttribute("src");imageBox.hidden=true;}
+ const box=$("#exam-options");
+ if(q.type==="text"){
+   box.innerHTML=`<label class="short-answer-label" for="short-answer">Jawaban</label><input id="short-answer" class="short-answer-input" type="text" autocomplete="off" placeholder="Ketik jawabanmu di sini" value="${escapeHtml(answers[index]||"")}">`;
+ }else if(q.type==="truefalse"){
+   const selected=Array.isArray(answers[index])?answers[index]:[];
+   box.innerHTML=`<div class="truefalse-table"><table><thead><tr><th>Pernyataan</th><th>BENAR</th><th>SALAH</th></tr></thead><tbody>${q.statements.map((s,i)=>`<tr><td>${i+1}. ${escapeHtml(s)}</td><td><label class="circle-choice"><input type="radio" name="tf-${index}-${i}" value="B" ${selected[i]==="B"?"checked":""}><span></span></label></td><td><label class="circle-choice"><input type="radio" name="tf-${index}-${i}" value="S" ${selected[i]==="S"?"checked":""}><span></span></label></td></tr>`).join("")}</tbody></table></div>`;
+ }else{
+   box.innerHTML=(q.options||[]).map((o,i)=>`<button class="exam-option ${answers[index]===String.fromCharCode(65+i)?"selected":""}" data-answer="${String.fromCharCode(65+i)}"><strong>${String.fromCharCode(65+i)}.</strong>${escapeHtml(o)}</button>`).join("");
+ }
+ $("#number-grid").innerHTML=activeList.map((q,i)=>`<button class="number-btn ${answers[i]!==null&&answers[i]!==undefined&&answers[i]!==""?"answered":""} ${flags[i]?"flagged":""} ${i===index?"current":""}" data-index="${i}">${i+1}</button>`).join("");
+ $("#flag-question").textContent=flags[index]?"★ Ditandai":"☆ Tandai ragu";
+ $("#prev-question").disabled=index===0;
+ $("#next-question").textContent=index===activeList.length-1?"Tinjau akhir":"Selanjutnya →";
+}
 $("#exam-options").onclick=e=>{const a=e.target.closest("[data-answer]")?.dataset.answer;if(a){answers[index]=a;drawExam();}};
+$("#exam-options").oninput=e=>{if(e.target.id==="short-answer"){answers[index]=e.target.value;$("#number-grid").querySelectorAll(".number-btn")[index]?.classList.toggle("answered",!!e.target.value.trim());}};
+$("#exam-options").onchange=e=>{if(e.target.matches('input[type="radio"]')){const row=+e.target.name.split("-").pop();const values=Array.isArray(answers[index])?[...answers[index]]:[];values[row]=e.target.value;answers[index]=values;$("#number-grid").querySelectorAll(".number-btn")[index]?.classList.toggle("answered",values.some(Boolean));}};
 $("#number-grid").onclick=e=>{const n=e.target.closest("[data-index]");if(n){index=+n.dataset.index;drawExam();}};
 $("#prev-question").onclick=()=>{if(index>0){index--;drawExam();}};
 $("#next-question").onclick=()=>{if(index<activeList.length-1){index++;drawExam();}else{const unanswered=answers.filter(x=>!x).length;if(confirm(`Masih ada ${unanswered} soal belum dijawab. Kembali ke nomor yang belum dijawab?`)){const n=answers.findIndex(x=>!x);if(n>=0){index=n;drawExam();}}else finishExam(false);}};
@@ -101,7 +126,7 @@ async function savePracticeProgress() {
   const progressByTopic = {};
 
   activeList.forEach((q, i) => {
-    if (!answers[i]) return;
+    if (!answers[i] || q.answer == null) return;
 
     if (!progressByTopic[q.topic]) {
       progressByTopic[q.topic] = {
@@ -199,7 +224,7 @@ async function finishExam(auto) {
   let correct = 0;
 
   activeList.forEach((q, i) => {
-    if (answers[i] === q.answer) correct++;
+    if (q.answer != null && !Array.isArray(q.answer) && answers[i] === q.answer) correct++;
   });
 
   let saveStatus = "";
@@ -226,17 +251,11 @@ async function finishExam(auto) {
     `${correct} / ${activeList.length}`;
 
   $("#result-detail").textContent =
-    `Benar ${correct} · Salah ${
-      answers.filter((a, i) => a && a !== activeList[i].answer).length
-    } · Tidak dijawab ${
-      answers.filter(a => !a).length
-    }${auto ? " · Waktu habis" : ""}${
-      saveStatus ? " · " + saveStatus : ""
-    }`;
+    `Terkirim ${answers.filter(a=>a!==null&&a!==undefined&&a!==""&&(Array.isArray(a)?a.some(Boolean):true)).length} · Kunci jawaban belum tersedia untuk penilaian otomatis${auto ? " · Waktu habis" : ""}${saveStatus ? " · " + saveStatus : ""}`;
 
   $("#result-review").innerHTML = activeList.map((q, i) =>
     `<p><b>${i + 1}. ${escapeHtml(q.prompt)}</b><br>
-    Jawabanmu: ${answers[i] || "Kosong"} · Kunci: ${q.answer}<br>
+    Jawabanmu: ${Array.isArray(answers[i])?answers[i].map((v,j)=>v?`${j+1}. ${v==="B"?"Benar":"Salah"}`:"").filter(Boolean).join(" · "):(answers[i] || "Kosong")}<br>
     ${escapeHtml(q.explanation || "Pembahasan belum tersedia.")}</p>`
   ).join("");
 
