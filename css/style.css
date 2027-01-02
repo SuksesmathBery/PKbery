@@ -265,3 +265,10 @@ body.auth-ready{visibility:visible}
 .home-whatsapp svg{display:block;width:34px;height:34px}
 .home-whatsapp:hover{transform:translateY(-2px);box-shadow:0 5px 14px #25d36640}
 .home-whatsapp:focus-visible{outline:3px solid #1764c0;outline-offset:3px}
+
+
+/* TEKS DI SAMPING LOGO WHATSAPP HALAMAN UTAMA */
+.home-whatsapp-wrap{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px auto 0}
+.home-whatsapp-wrap .home-whatsapp{flex:0 0 42px;margin:0}
+.home-whatsapp-wrap span{color:var(--muted);font-size:12px;line-height:1.5}
+@media(max-width:420px){.home-whatsapp-wrap{gap:7px}.home-whatsapp-wrap span{font-size:11px}}
