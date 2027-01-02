@@ -65,7 +65,7 @@ function render(){
   const cards=$("#topic-grid");
   if(cards)cards.innerHTML=[1,2,3].map(n=>n===1
     ? '<article class="locked-practice-card available-practice-card" data-practice="1" tabindex="0" role="button" aria-label="Mulai Latihan 1"><span class="locked-practice-free">FREE</span><div class="locked-practice-lock" aria-hidden="true">①</div><h3>Latihan 1</h3><p>10 soal · 20 menit</p><span class="practice-start-label">MULAI LATIHAN →</span></article>'
-    : `<article class="locked-practice-card" aria-label="Latihan ${n}, masih terkunci"><span class="locked-practice-free">FREE</span><div class="locked-practice-lock" aria-hidden="true">🔒</div><h3>Latihan ${n}</h3><p>Segera hadir</p></article>`).join("");
+    : `<article class="locked-practice-card premium-practice-card" aria-label="Latihan ${n}, Premium Access"><span class="locked-practice-free premium-access-label">PREMIUM ACCESS</span><div class="locked-practice-lock" aria-hidden="true">🔒</div><h3>Latihan ${n}</h3><p>Khusus anggota PKbery Premium</p></article>`).join("");
   const adminList=$("#admin-list");
   if(adminList)adminList.innerHTML=questions.map(q=>`<tr><td>${escapeHtml(q.id)}</td><td>${escapeHtml(q.topic)}</td><td>${escapeHtml(q.prompt.slice(0,70))}${q.prompt.length>70?"…":""}</td><td>${escapeHtml(q.level)}</td><td><button class="btn btn-outline" data-edit="${q.id}">Edit</button><button class="btn btn-quiet" data-delete="${q.id}">Hapus</button></td></tr>`).join("");
 }
@@ -87,7 +87,81 @@ $("#reset-data")?.addEventListener("click",()=>{if(confirm("Pulihkan bank soal a
 function download(name,data,type){const a=document.createElement("a"),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
 function openPractice(list){if(!list.length){alert("Belum ada soal untuk materi ini.");return;}startExam(list,20*60,"practice");}
 
-function startExam(list,duration,kind){activeList=[...list];if(!list.length){alert("Bank soal masih kosong.");return;}mode=kind;answers=Array(list.length).fill(null);flags=Array(list.length).fill(false);index=0;seconds=duration;$("#exam-dialog").showModal();drawExam();clearInterval(clock);clock=setInterval(()=>{seconds--;$("#timer").textContent=formatTime(seconds);if(seconds<=0)finishExam(true);},1000);}
+let examWarnings=0,examActive=false;
+const EXAM_VIOLATION_KEY="pkbery_exam_disqualified_v1";
+function showPendingExamViolation(){
+  try{
+    const record=localStorage.getItem(EXAM_VIOLATION_KEY);
+    if(!record)return;
+    localStorage.removeItem(EXAM_VIOLATION_KEY);
+    const detail=JSON.parse(record);
+    alert("ANDA TERKENA 3 KALI PERINGATAN\\n\\nSesi ujian sebelumnya dihentikan karena terdeteksi tiga kali meninggalkan layar ujian atau berpindah tab. Jawaban pada sesi tersebut tidak dihitung sebagai hasil ujian.\\n\\nMohon kerjakan dengan jujur dan tetap berada di halaman ujian. Dengan begitu, skor PKbery dapat mencerminkan kemampuanmu secara maksimal. Terima kasih telah menjaga integritas ujian.");
+  }catch(error){console.error("Gagal membaca status pelanggaran ujian:",error);}
+}
+function updateExamWarning(){
+  const nav=$("#number-grid")?.parentElement;
+  if(!nav)return;
+  let warning=$("#exam-warning");
+  if(!warning){
+    warning=document.createElement("div");
+    warning.id="exam-warning";
+    warning.className="exam-warning";
+    $("#number-grid").insertAdjacentElement("afterend",warning);
+  }
+  warning.textContent="PERINGATAN: "+examWarnings+"/3";
+  warning.setAttribute("aria-live","assertive");
+  warning.classList.toggle("exam-warning-danger",examWarnings>=2);
+}
+function disqualifyExam(){
+  if(!examActive)return;
+  examActive=false;
+  clearInterval(clock);
+  localStorage.setItem(EXAM_VIOLATION_KEY,JSON.stringify({at:new Date().toISOString(),warnings:examWarnings}));
+  const dialog=$("#exam-dialog");
+  if(dialog?.open)dialog.close();
+  alert("UJIAN DIHENTIKAN\\n\\nKamu telah menerima 3 kali peringatan karena meninggalkan layar ujian atau berpindah tab. Sesi ini dinyatakan tidak sah. Saat membuka PKbery kembali, kamu akan menerima pemberitahuan mengenai penghentian ujian.");
+}
+function recordExamWarning(reason){
+  if(!examActive)return;
+  examWarnings=Math.min(3,examWarnings+1);
+  updateExamWarning();
+  if(examWarnings>=3){disqualifyExam();return;}
+  const warning=$("#exam-warning");
+  if(warning)warning.textContent="PERINGATAN "+examWarnings+"/3 — "+reason+". Tetap di halaman ujian.";
+}
+function startExam(list,duration,kind){
+  activeList=[...list];
+  if(!list.length){alert("Bank soal masih kosong.");return;}
+  mode=kind;answers=Array(list.length).fill(null);flags=Array(list.length).fill(false);
+  index=0;seconds=duration;examWarnings=0;examActive=true;
+  localStorage.removeItem(EXAM_VIOLATION_KEY);
+  updateExamWarning();
+  $("#exam-dialog").showModal();drawExam();
+  clearInterval(clock);
+  clock=setInterval(()=>{seconds--;$("#timer").textContent=formatTime(seconds);if(seconds<=0)finishExam(true);},1000);
+}
+document.addEventListener("visibilitychange",()=>{
+  if(examActive&&document.visibilityState==="hidden")recordExamWarning("Terdeteksi berpindah tab atau meninggalkan halaman");
+});
+window.addEventListener("beforeunload",event=>{
+  if(!examActive)return;
+  recordExamWarning("Mencoba meninggalkan halaman ujian");
+  if(examActive){event.preventDefault();event.returnValue="";}
+});
+document.addEventListener("keydown",event=>{
+  if(!examActive)return;
+  const key=event.key.toLowerCase();
+  if(key==="escape"&&$("#exam-dialog")?.open){event.preventDefault();recordExamWarning("Mencoba menutup layar ujian");}
+  if((event.ctrlKey||event.metaKey)&&["r","w","l"].includes(key)){event.preventDefault();recordExamWarning("Mencoba menggunakan pintasan untuk meninggalkan ujian");}
+  if(event.altKey&&key==="arrowleft"){event.preventDefault();recordExamWarning("Mencoba kembali dari halaman ujian");}
+});
+$("#exam-dialog")?.addEventListener("cancel",event=>{
+  if(examActive){event.preventDefault();recordExamWarning("Mencoba menutup layar ujian");}
+});
+$("#exam-dialog")?.addEventListener("click",event=>{
+  if(examActive&&event.target===$("#exam-dialog"))recordExamWarning("Mencoba keluar dari layar ujian");
+});
+showPendingExamViolation();
 function hasAnswer(a){return Array.isArray(a)?a.some(Boolean):a!==null&&a!==undefined&&String(a).trim()!=="";}
 function formatTime(s){return Math.floor(Math.max(0,s)/60).toString().padStart(2,"0")+":"+Math.max(0,s%60).toString().padStart(2,"0");}
 let activeList=[];
@@ -253,6 +327,7 @@ async function saveSimulationResult(correct) {
 }
 
 async function finishExam(auto) {
+  examActive=false;
   clearInterval(clock);
   $("#exam-dialog").close();
 
