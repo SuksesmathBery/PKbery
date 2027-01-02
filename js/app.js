@@ -32,6 +32,19 @@ $("#number-grid").onclick=e=>{const n=e.target.closest("[data-index]");if(n){ind
 $("#prev-question").onclick=()=>{if(index>0){index--;drawExam();}};
 $("#next-question").onclick=()=>{if(index<activeList.length-1){index++;drawExam();}else{const unanswered=answers.filter(x=>!x).length;if(confirm(`Masih ada ${unanswered} soal belum dijawab. Kembali ke nomor yang belum dijawab?`)){const n=answers.findIndex(x=>!x);if(n>=0){index=n;drawExam();}}else finishExam(false);}};
 $("#flag-question").onclick=()=>{flags[index]=!flags[index];drawExam();};
+
+// Panel pengelolaan soal hanya ditampilkan untuk akun admin.
+async function revealAdminPanel(){
+  const panel=$("#admin");
+  if(!panel||!supabaseClient)return;
+  try{
+    const {data:{user},error}=await supabaseClient.auth.getUser();
+    if(error||!user)return;
+    const metadata=user.app_metadata||{};
+    if(metadata.role==="admin"||metadata.is_admin===true)panel.hidden=false;
+  }catch(error){console.error("Gagal memeriksa akses panel admin:",error);}
+}
+revealAdminPanel();
 const startSimButton=$("#start-sim");
 if(startSimButton){
   startSimButton.onclick=()=>{
