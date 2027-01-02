@@ -56,6 +56,7 @@ function download(name,data,type){const a=document.createElement("a"),url=URL.cr
 function openPractice(list){if(!list.length){alert("Belum ada soal untuk materi ini.");return;}startExam(list,20*60,"practice");}
 
 function startExam(list,duration,kind){activeList=[...list];if(!list.length){alert("Bank soal masih kosong.");return;}mode=kind;answers=Array(list.length).fill(null);flags=Array(list.length).fill(false);index=0;seconds=duration;$("#exam-dialog").showModal();drawExam();clearInterval(clock);clock=setInterval(()=>{seconds--;$("#timer").textContent=formatTime(seconds);if(seconds<=0)finishExam(true);},1000);}
+function hasAnswer(a){return Array.isArray(a)?a.some(Boolean):a!==null&&a!==undefined&&String(a).trim()!=="";}
 function formatTime(s){return Math.floor(Math.max(0,s)/60).toString().padStart(2,"0")+":"+Math.max(0,s%60).toString().padStart(2,"0");}
 let activeList=[];
 function drawExam(){
@@ -87,7 +88,7 @@ $("#exam-options").oninput=e=>{if(e.target.id==="short-answer"){answers[index]=e
 $("#exam-options").onchange=e=>{if(e.target.matches('input[type="radio"]')){const row=+e.target.name.split("-").pop();const values=Array.isArray(answers[index])?[...answers[index]]:[];values[row]=e.target.value;answers[index]=values;$("#number-grid").querySelectorAll(".number-btn")[index]?.classList.toggle("answered",values.some(Boolean));}};
 $("#number-grid").onclick=e=>{const n=e.target.closest("[data-index]");if(n){index=+n.dataset.index;drawExam();}};
 $("#prev-question").onclick=()=>{if(index>0){index--;drawExam();}};
-$("#next-question").onclick=()=>{if(index<activeList.length-1){index++;drawExam();}else{const unanswered=answers.filter(x=>!x).length;if(confirm(`Masih ada ${unanswered} soal belum dijawab. Kembali ke nomor yang belum dijawab?`)){const n=answers.findIndex(x=>!x);if(n>=0){index=n;drawExam();}}else finishExam(false);}};
+$("#next-question").onclick=()=>{if(index<activeList.length-1){index++;drawExam();}else{const unanswered=answers.filter(x=>!hasAnswer(x)).length;if(confirm(`Masih ada ${unanswered} soal belum dijawab. Kembali ke nomor yang belum dijawab?`)){const n=answers.findIndex(x=>!x);if(n>=0){index=n;drawExam();}}else finishExam(false);}};
 $("#flag-question").onclick=()=>{flags[index]=!flags[index];drawExam();};
 
 // Panel pengelolaan soal hanya ditampilkan untuk akun admin.
@@ -247,11 +248,11 @@ async function finishExam(auto) {
     }
   }
 
-  $("#result-score").textContent =
-    `${correct} / ${activeList.length}`;
+  const gradedCount=activeList.filter(q=>q.answer!=null&&!Array.isArray(q.answer)).length;
+  $("#result-score").textContent = gradedCount ? `${correct} / ${gradedCount}` : "Terkirim";
 
   $("#result-detail").textContent =
-    `Terkirim ${answers.filter(a=>a!==null&&a!==undefined&&a!==""&&(Array.isArray(a)?a.some(Boolean):true)).length} · Kunci jawaban belum tersedia untuk penilaian otomatis${auto ? " · Waktu habis" : ""}${saveStatus ? " · " + saveStatus : ""}`;
+    `Terkirim ${answers.filter(hasAnswer).length} · Kunci jawaban belum tersedia untuk penilaian otomatis${auto ? " · Waktu habis" : ""}${saveStatus ? " · " + saveStatus : ""}`;
 
   $("#result-review").innerHTML = activeList.map((q, i) =>
     `<p><b>${i + 1}. ${escapeHtml(q.prompt)}</b><br>
